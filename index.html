@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ULTRA INSTINTO - Despierta tu Guerrero</title>
+    <!-- PWA: Manifest & Theme -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00f0ff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ultra Instinto">
+    <meta name="application-name" content="Ultra Instinto">
+    <meta name="msapplication-TileColor" content="#050508">
+    <meta name="description" content="Despierta tu guerrero interior. Filosofía espartana y estoica para dominar mente y cuerpo.">
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#050508',
+                        steelGray: '#0e1017',
+                        neonBlue: '#00f0ff',
+                        neonRed: '#ff0055',
+                        neonGold: '#ffd700',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050508;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Neon glowing text effects */
+        .neon-text-blue {
+            text-shadow: 0 0 5px #00f0ff, 0 0 15px #00f0ff, 0 0 30px #0055ff;
+        }
+        .neon-text-red {
+            text-shadow: 0 0 5px #ff0055, 0 0 15px #ff0055, 0 0 30px #aa0022;
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 5px #ffd700, 0 0 15px #ffd700, 0 0 30px #b8860b;
+        }
+        
+        /* Custom scrollbar for beautiful dark aesthetic */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 10px;
+        }
+
+        /* Pulsing UI glowing animations */
+        @keyframes pulseAura {
+            0%, 100% {
+                box-shadow: 0 0 20px 2px rgba(0, 240, 255, 0.2), 0 0 40px 10px rgba(100, 0, 255, 0.1);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 40px 10px rgba(0, 240, 255, 0.4), 0 0 60px 20px rgba(100, 0, 255, 0.3);
+                transform: scale(1.02);
+            }
+        }
+        .aura-glow {
+            animation: pulseAura 4s infinite ease-in-out;
+        }
+
+        @keyframes breatheAnimation {
+            0%, 100% { transform: scale(0.85); box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+            45% { transform: scale(1.2); box-shadow: 0 0 40px rgba(0, 240, 255, 0.7); }
+            55% { transform: scale(1.2); box-shadow: 0 0 40px rgba(0, 240, 255, 0.7); }
+        }
+        
+        /* Custom styles for animated background grid */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4 grid-bg">
+
+    <!-- Container designed to lock standard mobile layout aspect ratio on desktop -->
+    <div id="appContainer" class="w-full max-w-md h-[920px] max-h-screen sm:h-[844px] bg-darkBg border border-gray-800 rounded-none sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative">
+        
+        <!-- Background Ambient Grid/Lights -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,23,42,0.4)_0%,rgba(5,5,8,1)_100%)] pointer-events-none z-0"></div>
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <!-- Global Notification Banner (Custom Alert) -->
+        <div id="globalNotification" class="absolute top-4 left-4 right-4 bg-steelGray border-b border-neonBlue/30 p-3 rounded-xl flex items-center space-x-3 shadow-[0_4px_20px_rgba(0,0,0,0.5)] transform -translate-y-24 transition-transform duration-300 z-50">
+            <div class="w-8 h-8 rounded-full bg-neonBlue/20 flex items-center justify-center text-neonBlue">
+                <i class="fa-solid fa-bolt text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <p id="notificationText" class="text-xs font-semibold text-gray-200">Sujeto Común ha ganado +10 XP</p>
+            </div>
+        </div>
+
+        <!-- 1. PANTALLA INICIAL (PÓRTAL DE ACTIVACIÓN) -->
+        <div id="screenPortal" class="absolute inset-0 z-40 flex flex-col justify-between p-6 bg-gradient-to-b from-darkBg via-darkBg to-steelGray">
+            <div class="flex flex-col items-center mt-8">
+                <div class="flex items-center space-x-2 border border-gray-800 px-3 py-1.5 rounded-full bg-black/40">
+                    <span class="w-2 h-2 bg-neonBlue rounded-full animate-ping"></span>
+                    <span class="text-[10px] tracking-widest font-orbitron text-gray-400 uppercase">Estado: Durmiente</span>
+                </div>
+            </div>
+
+            <!-- Central Warrior Aura Visualization -->
+            <div class="flex flex-col items-center justify-center flex-1 my-4">
+                <div class="relative w-56 h-56 flex items-center justify-center">
+                    <!-- Mystic aura glow rings -->
+                    <div class="absolute inset-0 rounded-full bg-neonBlue/5 border border-neonBlue/10 aura-glow"></div>
+                    <div class="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-indigo-950/40 to-blue-900/20 border border-indigo-500/20 animate-pulse"></div>
+                    
+                    <!-- Stylized God Warrior Emblem (SVG) -->
+                    <svg class="w-32 h-32 text-neonBlue relative z-10 filter drop-shadow-[0_0_12px_rgba(0,240,255,0.4)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    
+                    <!-- Energy Orbs orbiting -->
+                    <div class="absolute top-2 left-6 w-3.5 h-3.5 bg-neonBlue rounded-full filter blur-[1px] animate-bounce"></div>
+                    <div class="absolute bottom-6 right-6 w-2 h-2 bg-neonRed rounded-full filter blur-[1px] animate-ping"></div>
+                </div>
+                
+                <h1 class="font-orbitron text-3xl font-extrabold text-center mt-6 tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-neonBlue">
+                    ULTRA INSTINTO
+                </h1>
+                <p class="text-xs font-light text-center text-gray-400 max-w-xs mt-2 leading-relaxed">
+                    "El cuerpo resiste, la mente se resiste. Domina la mente para liberar al verdadero guerrero divino."
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center w-full space-y-4 mb-8">
+                <button onclick="activateWarrior()" class="w-full py-4 bg-gradient-to-r from-neonBlue/25 via-blue-600/30 to-neonBlue/25 hover:from-neonBlue/40 hover:to-blue-600/50 border border-neonBlue/50 hover:border-neonBlue rounded-2xl text-neonBlue font-orbitron font-bold tracking-widest uppercase transition-all duration-300 transform active:scale-95 shadow-[0_0_20px_rgba(0,240,255,0.25)] flex items-center justify-center space-x-3">
+                    <i class="fa-solid fa-fire-flame-curved animate-pulse"></i>
+                    <span>Activar mi Guerrero</span>
+                </button>
+                <span class="text-[9px] font-orbitron tracking-widest text-gray-500">Filosofía de Forja Espartana & Estoica</span>
+            </div>
+        </div>
+
+        <!-- MAIN APP INTERFACE -->
+        <div id="mainDashboard" class="hidden flex-1 flex flex-col h-full overflow-hidden relative z-10">
+            
+            <!-- HEADER: LEVEL STATUS & XP BAR -->
+            <header class="p-4 bg-steelGray/80 border-b border-gray-800/80 backdrop-blur-md flex flex-col space-y-2">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-9 h-9 bg-gradient-to-tr from-neonBlue to-blue-800 rounded-xl flex items-center justify-center border border-neonBlue/30">
+                            <i class="fa-solid fa-shield-halved text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <span id="warriorTitle" class="block font-orbitron text-sm font-bold tracking-wider text-neonBlue">Sujeto Común</span>
+                            <span class="block text-[9px] text-gray-500 uppercase tracking-widest">Nivel <span id="warriorLevel">1</span></span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-orbitron text-xs font-semibold text-gray-300"><span id="warriorXP">0</span> / 100 XP</span>
+                        <span class="block text-[8px] text-gray-500 uppercase tracking-widest">Progreso del Alma</span>
+                    </div>
+                </div>
+                
+                <!-- Progress bar line -->
+                <div class="w-full h-1.5 bg-gray-900 rounded-full overflow-hidden border border-gray-800/50">
+                    <div id="xpProgressBar" class="h-full bg-gradient-to-r from-neonBlue to-purple-600 w-0 transition-all duration-500"></div>
+                </div>
+            </header>
+
+            <!-- MAIN SCREEN WINDOWS CONTENT -->
+            <main id="screenViewport" class="flex-1 overflow-y-auto p-4 space-y-6 pb-20">
+                
+                <!-- SCREEN: DASHBOARD (HOME) -->
+                <div id="viewHome" class="space-y-6">
+                    <!-- Daily Proclamation Banner -->
+                    <div class="bg-gradient-to-r from-red-950/20 via-steelGray to-indigo-950/10 border border-neonRed/20 p-4 rounded-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-neonRed/5 rounded-full blur-2xl"></div>
+                        <span class="text-[9px] font-orbitron text-neonRed font-bold tracking-widest block mb-1">MANDATO DE BATALLA</span>
+                        <h3 class="font-orbitron text-base font-bold text-gray-100 leading-tight">"El dolor del entrenamiento pesa gramos; el dolor del arrepentimiento pesa toneladas."</h3>
+                        <p class="text-xs text-gray-500 mt-2 font-light">Hoy es tu oportunidad de sobrepasar tus límites mentales.</p>
+                    </div>
+
+                    <!-- Gemini AI Core - "Canalizador del Ultra Instinto" -->
+                    <div class="bg-gradient-to-b from-indigo-950/30 to-black/50 border border-neonBlue/30 p-4 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-brain text-neonBlue text-sm animate-pulse"></i>
+                                <span class="font-orbitron text-xs font-bold text-gray-200 uppercase tracking-wider">CANALIZADOR DE VOZ</span>
+                            </div>
+                            <span class="bg-neonBlue/10 text-neonBlue text-[8px] font-orbitron px-2 py-0.5 rounded-full border border-neonBlue/20">GEMINI NATIVO</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4 leading-relaxed font-light">
+                            ¿Tu mente flaquea hoy? Escribe cómo te sientes y pulsa "Canalizar". La IA formulará y te recitará instantáneamente un decreto de poder sagrado exclusivo para ti en un solo paso súper veloz.
+                        </p>
+                        <div class="space-y-3">
+                            <input id="aiMoodInput" type="text" placeholder="Ej: Me siento cansado / Quiero rendirme / Necesito entrenar..." class="w-full bg-black/60 border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neonBlue transition-all">
+                            <button onclick="generateCustomAIWarriorAudio()" id="btnCanalize" class="w-full py-3 bg-gradient-to-r from-neonBlue/20 to-indigo-900/40 border border-neonBlue/40 hover:border-neonBlue rounded-xl text-xs font-orbitron font-bold text-neonBlue uppercase tracking-wider transition-all duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-podcast text-sm"></i>
+                                <span>Canalizar Voz del Ultra Instinto (RÁPIDO)</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Mini Interactive Waveform & Player inside card -->
+                        <div id="aiAudioStatusContainer" class="hidden mt-4 p-3 bg-black/40 border border-gray-800 rounded-xl space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-orbitron text-gray-500 uppercase">Aura de Transmisión Activa</span>
+                                <span id="audioProgressState" class="text-[9px] text-neonBlue font-semibold">Cargando...</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <button id="aiAudioBtn" class="w-8 h-8 rounded-full bg-neonBlue/20 flex items-center justify-center text-neonBlue hover:bg-neonBlue/30 border border-neonBlue/30 transition-all">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>
+                                <div class="flex-1 flex items-center space-x-1 h-6">
+                                    <span class="wave-bar w-1 h-3 bg-neonBlue/40 rounded-full"></span>
+                                    <span class="wave-bar w-1 h-4 bg-neonBlue/60 rounded-full"></span>
+                                    <span class="wave-bar w-1 h-2 bg-neonBlue/40 rounded-full"></span>
+                                    <span class="wave-bar w-1 h-5 bg-neonBlue rounded-full animate-pulse"></span>
+                                    <span class="wave-bar w-1 h-3 bg-neonBlue/50 rounded-full"></span>
+                                    <span class="wave-bar w-1 h-4 bg-neonBlue/70 rounded-full"></span>
+                                    <span class="wave-bar w-1 h-2 bg-neonBlue/40 rounded-full"></span>
+                                </div>
+                            </div>
+                            <p id="aiSpeechText" class="text-[11px] text-gray-300 italic border-l-2 border-neonBlue/30 pl-2 py-1 font-light"></p>
+                        </div>
+                    </div>
+
+                    <!-- Disciplines Grid Menu -->
+                    <div>
+                        <h4 class="font-orbitron text-xs font-bold text-gray-400 tracking-wider uppercase mb-3">Las 4 Forjas del Guerrero</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="navigateTo('screenMotivation')" class="p-4 bg-steelGray hover:bg-gray-900/60 border border-gray-800 rounded-2xl flex flex-col justify-between h-28 text-left transition-all hover:scale-[1.02] active:scale-95">
+                                <div class="w-8 h-8 rounded-lg bg-neonRed/10 text-neonRed flex items-center justify-center border border-neonRed/25">
+                                    <i class="fa-solid fa-fire"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-orbitron text-xs font-bold text-gray-200">Motivación</span>
+                                    <span class="block text-[9px] text-gray-500">Cartas de Decretos</span>
+                                </div>
+                            </button>
+                            <button onclick="navigateTo('screenInspiration')" class="p-4 bg-steelGray hover:bg-gray-900/60 border border-gray-800 rounded-2xl flex flex-col justify-between h-28 text-left transition-all hover:scale-[1.02] active:scale-95">
+                                <div class="w-8 h-8 rounded-lg bg-neonGold/10 text-neonGold flex items-center justify-center border border-neonGold/25">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-orbitron text-xs font-bold text-gray-200">Inspiración</span>
+                                    <span class="block text-[9px] text-gray-500">Invocador de Leyendas</span>
+                                </div>
+                            </button>
+                            <button onclick="navigateTo('screenMeditation')" class="p-4 bg-steelGray hover:bg-gray-900/60 border border-gray-800 rounded-2xl flex flex-col justify-between h-28 text-left transition-all hover:scale-[1.02] active:scale-95">
+                                <div class="w-8 h-8 rounded-lg bg-neonBlue/10 text-neonBlue flex items-center justify-center border border-neonBlue/25">
+                                    <i class="fa-solid fa-circle-notch"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-orbitron text-xs font-bold text-gray-200">Meditación</span>
+                                    <span class="block text-[9px] text-gray-500">YouTube & Forja Binaural</span>
+                                </div>
+                            </button>
+                            <button onclick="navigateTo('screenBreathing')" class="p-4 bg-steelGray hover:bg-gray-900/60 border border-gray-800 rounded-2xl flex flex-col justify-between h-28 text-left transition-all hover:scale-[1.02] active:scale-95">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/25">
+                                    <i class="fa-solid fa-wind"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-orbitron text-xs font-bold text-gray-200">Respiración</span>
+                                    <span class="block text-[9px] text-gray-500">Multisensorial Táctica</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Daily Battle Challenges Section -->
+                    <div class="bg-steelGray/60 border border-gray-800/80 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-orbitron text-xs font-bold text-gray-300 tracking-wider uppercase">Retos Diarios de Disciplina</h4>
+                            <span class="text-[9px] font-orbitron text-neonGold font-semibold"><i class="fa-solid fa-award mr-1"></i>+30 XP Total</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-black/40 rounded-xl border border-gray-800">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="challenge1" onclick="toggleChallenge('challenge1', 10)" class="w-4.5 h-4.5 accent-neonBlue rounded bg-black border-gray-700">
+                                    <span class="text-xs text-gray-300">10 Minutos de Meditación de Forja</span>
+                                </div>
+                                <span class="text-[10px] font-orbitron text-neonBlue">+10 XP</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-black/40 rounded-xl border border-gray-800">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="challenge2" onclick="toggleChallenge('challenge2', 10)" class="w-4.5 h-4.5 accent-neonBlue rounded bg-black border-gray-700">
+                                    <span class="text-xs text-gray-300">Respiración de Fuego Pre-Entreno</span>
+                                </div>
+                                <span class="text-[10px] font-orbitron text-neonBlue">+10 XP</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-black/40 rounded-xl border border-gray-800">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="challenge3" onclick="toggleChallenge('challenge3', 10)" class="w-4.5 h-4.5 accent-neonBlue rounded bg-black border-gray-700">
+                                    <span class="text-xs text-gray-300">Registrar mi Batalla en la Bitácora</span>
+                                </div>
+                                <span class="text-[10px] font-orbitron text-neonBlue">+10 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: MOTIVACIÓN (DECRETOS & CARD EDITOR) -->
+                <div id="screenMotivation" class="hidden space-y-6">
+                    <!-- Navigation Back -->
+                    <button onclick="backToHome()" class="text-xs font-orbitron text-gray-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Volver al Panteón</span>
+                    </button>
+
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-neonRed font-bold tracking-widest block uppercase">Canalización del Fuego</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Decretos de Poder</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Crea decretos personalizados para el combate de hoy. Genera con IA ultra-veloz, escúchalos en audio divino y descárgalos como cartas de mármol sagradas.</p>
+                    </div>
+
+                    <!-- Gemini Dynamic Card Generator Form -->
+                    <div class="bg-gradient-to-r from-red-950/20 to-black/40 border border-neonRed/30 p-4 rounded-2xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] font-orbitron text-neonRed font-bold">CANALIZADOR DE DECRETOS CON IA</span>
+                            <span class="text-[8px] bg-red-950/40 text-neonRed border border-neonRed/30 px-2 py-0.5 rounded-full font-orbitron">GEMINI FLASH</span>
+                        </div>
+                        <div class="space-y-2">
+                            <input id="motivationAIInput" type="text" placeholder="Ej: Superar el récord de sentadillas / Vencer la flojera de correr..." class="w-full bg-black/60 border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neonRed transition-all">
+                            <button id="btnCanalizeMotivation" onclick="canalizeCustomMotivation()" class="w-full py-2.5 bg-gradient-to-r from-neonRed/20 to-black/30 border border-neonRed/40 hover:border-neonRed rounded-xl text-xs font-orbitron font-bold text-neonRed uppercase tracking-wider transition-all duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                                <span>Forjar y Escuchar Decreto IA (FÁST)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Card Viewer -->
+                    <div class="space-y-4">
+                        <div id="cardQuoteContainer" class="w-full aspect-[4/5] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden border border-gray-800 shadow-2xl transition-all duration-300" style="background: linear-gradient(135deg, #050508 0%, #0d0f1a 100%);">
+                            <!-- Card background texture filter overlay -->
+                            <div id="cardTextureOverlay" class="absolute inset-0 bg-black/30 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.8)_100%)] z-0"></div>
+                            
+                            <!-- Custom accent color glow inside card -->
+                            <div id="cardColorGlow" class="absolute -top-10 -left-10 w-44 h-44 bg-neonRed/10 rounded-full blur-[60px] z-0"></div>
+                            
+                            <!-- Header Info -->
+                            <div class="relative z-10 flex items-center justify-between">
+                                <div class="flex items-center space-x-1 border border-white/10 px-2 py-1 rounded-full bg-white/5">
+                                    <span class="w-1.5 h-1.5 bg-neonRed rounded-full"></span>
+                                    <span class="text-[8px] font-orbitron text-gray-300 tracking-wider uppercase">DECRETO DIARIO</span>
+                                </div>
+                                <span class="text-[8px] font-orbitron text-gray-400 tracking-widest uppercase">Mente sobre Materia</span>
+                            </div>
+
+                            <!-- Quote Body Text -->
+                            <div class="relative z-10 my-auto text-center px-4 space-y-3">
+                                <span class="text-gray-500 text-3xl font-serif">“</span>
+                                <h3 id="cardQuoteText" class="font-orbitron text-lg font-black tracking-wide leading-snug text-gray-100">"El cuerpo resiste casi cualquier cosa. Es a tu mente a la que tienes que convencer."</h3>
+                                <p id="cardQuoteAuthor" class="text-[10px] tracking-widest text-neonRed font-orbitron font-semibold uppercase mt-2">Díscipulo del Ultra Instinto</p>
+                            </div>
+
+                            <!-- Footer brand -->
+                            <div class="relative z-10 flex items-center justify-between border-t border-white/5 pt-3">
+                                <span class="text-[8px] font-orbitron text-gray-500 tracking-widest">DIOS GRIEGO // UI</span>
+                                <span class="text-[8px] font-orbitron text-gray-500">MÉTODO GUERRERO</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Customizer Toolbar -->
+                        <div class="bg-steelGray p-4 rounded-2xl border border-gray-800 space-y-4">
+                            <div>
+                                <span class="text-[10px] font-orbitron text-gray-400 uppercase tracking-wider block mb-2">Templos Estáticos</span>
+                                <div class="flex space-x-2">
+                                    <button onclick="getRandomQuote('estoicismo')" class="flex-1 py-2 bg-black/40 border border-gray-800 rounded-lg text-xs font-orbitron font-semibold hover:border-neonGold transition-all">Estoica</button>
+                                    <button onclick="getRandomQuote('gimnasio')" class="flex-1 py-2 bg-black/40 border border-gray-800 rounded-lg text-xs font-orbitron font-semibold hover:border-neonRed transition-all">Fuerza</button>
+                                    <button onclick="getRandomQuote('mente')" class="flex-1 py-2 bg-black/40 border border-gray-800 rounded-lg text-xs font-orbitron font-semibold hover:border-neonBlue transition-all">Mente</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-[10px] font-orbitron text-gray-400 uppercase tracking-wider block mb-2">Fondo de la Forja</span>
+                                <div class="flex space-x-2">
+                                    <button onclick="changeCardStyle('furia')" class="w-8 h-8 rounded-full border-2 border-neonRed bg-red-950/40 relative flex items-center justify-center text-[8px] text-neonRed"><i class="fa-solid fa-fire"></i></button>
+                                    <button onclick="changeCardStyle('instinto')" class="w-8 h-8 rounded-full border-2 border-neonBlue bg-cyan-950/40 relative flex items-center justify-center text-[8px] text-neonBlue"><i class="fa-solid fa-wind"></i></button>
+                                    <button onclick="changeCardStyle('deidad')" class="w-8 h-8 rounded-full border-2 border-neonGold bg-amber-950/40 relative flex items-center justify-center text-[8px] text-neonGold"><i class="fa-solid fa-crown"></i></button>
+                                    <button onclick="changeCardStyle('vacio')" class="w-8 h-8 rounded-full border-2 border-gray-600 bg-neutral-900 relative flex items-center justify-center text-[8px] text-gray-300"><i class="fa-solid fa-shield-halved"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Real download implementation using canvas rendering -->
+                            <button onclick="exportCardToPNG()" class="w-full py-3 bg-white hover:bg-gray-100 text-black font-orbitron font-bold rounded-xl text-xs uppercase tracking-wider transition-all duration-300 transform active:scale-95 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-circle-down"></i>
+                                <span>Descargar Carta al Dispositivo</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: INSPIRACIÓN (LEYENDAS HISTÓRICAS) -->
+                <div id="screenInspiration" class="hidden space-y-6">
+                    <button onclick="backToHome()" class="text-xs font-orbitron text-gray-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Volver al Panteón</span>
+                    </button>
+
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-neonGold font-bold tracking-widest block uppercase">Crónicas de Leyendas</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Guerreros del Olimpo</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Invoca historias legendarias sobre resiliencia física y espiritual. Escribe tu época o guerrero y deja que Gemini narre su epopeya instantánea en audio.</p>
+                    </div>
+
+                    <!-- IA Legend Generator Form -->
+                    <div class="bg-gradient-to-r from-amber-950/20 to-black/40 border border-neonGold/30 p-4 rounded-2xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] font-orbitron text-neonGold font-bold">INVOCADOR DE HISTORIAS IA</span>
+                            <span class="text-[8px] bg-amber-950/40 text-neonGold border border-neonGold/30 px-2 py-0.5 rounded-full font-orbitron font-semibold">GEMINI PRO</span>
+                        </div>
+                        <div class="space-y-2">
+                            <input id="inspirationAIInput" type="text" placeholder="Ej: Espartanos en las Termópilas / Miyamoto Musashi..." class="w-full bg-black/60 border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neonGold transition-all">
+                            <button id="btnCanalizeInspiration" onclick="summonAILegend()" class="w-full py-2.5 bg-gradient-to-r from-neonGold/20 to-black/30 border border-neonGold/40 hover:border-neonGold rounded-xl text-xs font-orbitron font-bold text-neonGold uppercase tracking-wider transition-all duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-scroll animate-pulse"></i>
+                                <span>Narrar Crónica Ancestral (IA Rápida)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Legend Invocator Panel -->
+                    <div class="bg-steelGray border border-neonGold/20 rounded-2xl p-4 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-orbitron text-gray-400 uppercase tracking-wider">Templo de Invocación Instantánea</span>
+                            <button onclick="summonRandomLocalLegend()" class="px-2.5 py-1 bg-neonGold/10 hover:bg-neonGold/20 text-neonGold font-orbitron text-[9px] rounded-lg border border-neonGold/30 transition-all flex items-center space-x-1">
+                                <i class="fa-solid fa-dice"></i>
+                                <span>Invocar Aleatorio</span>
+                            </button>
+                        </div>
+                        
+                        <div id="summonedLegendBox" class="p-3.5 bg-black/50 rounded-xl border border-gray-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 id="summonedLegendTitle" class="font-orbitron text-xs font-bold text-neonGold">Miyamoto Musashi</h4>
+                                <span id="summonedLegendSub" class="text-[9px] text-gray-500 uppercase font-orbitron">El Samurái Solitario</span>
+                            </div>
+                            <p id="summonedLegendText" class="text-xs text-gray-300 leading-relaxed font-light italic">
+                                "Peleó en más de 60 combates a muerte sin perder ninguno. Su lección definitiva: 'No hay nada fuera de ti que te permita ser mejor o más fuerte. Todo está adentro. No busques fuera de ti mismo'."
+                            </p>
+                            
+                            <!-- Speak Button for summoned legend -->
+                            <button id="btnSpeakSummonedLegend" onclick="speakActiveSummonedLegend()" class="w-full py-2 bg-neonGold/10 hover:bg-neonGold/25 border border-neonGold/20 text-neonGold rounded-lg text-[10px] font-orbitron font-bold uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Escuchar con Voz de Deidad (Rápido)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Historical Legends Feed -->
+                    <div id="legendsList" class="space-y-4">
+                        <!-- AI dynamic story will render first here -->
+                        <div id="aiInspirationCard" class="hidden bg-gradient-to-tr from-amber-950/30 via-steelGray to-indigo-950/20 border-2 border-neonGold/50 rounded-2xl p-4 space-y-3 animate-pulse">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-neonGold/20 rounded-lg flex items-center justify-center text-neonGold border border-neonGold/40">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </div>
+                                    <span id="aiInspirationTitle" class="font-orbitron text-xs font-bold text-gray-100">Invocación Divina...</span>
+                                </div>
+                                <span class="text-[9px] font-orbitron text-neonGold bg-neonGold/10 px-2 py-0.5 rounded-full border border-neonGold/20">CANALIZACIÓN DE VOZ</span>
+                            </div>
+                            <p id="aiInspirationBody" class="text-xs text-gray-300 leading-relaxed font-light italic"></p>
+                            <!-- Play button for narration -->
+                            <div class="flex items-center space-x-2 pt-2">
+                                <button id="btnPlayInspirationNarration" onclick="toggleInspirationNarration()" class="px-3 py-1.5 bg-neonGold/20 border border-neonGold/40 hover:border-neonGold rounded-lg text-[10px] font-orbitron font-bold text-neonGold flex items-center space-x-1.5 transition-all">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span id="narrationBtnText">Escuchar Crónica</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-tr from-steelGray via-steelGray to-indigo-950/20 border border-gray-800 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-neonRed/10 rounded-lg flex items-center justify-center text-neonRed border border-neonRed/25">
+                                        <i class="fa-solid fa-bookmark"></i>
+                                    </div>
+                                    <span class="font-orbitron text-xs font-bold text-gray-200">Marco Aurelio</span>
+                                </div>
+                                <span class="text-[9px] font-orbitron text-neonRed bg-neonRed/5 px-2 py-0.5 rounded-full border border-neonRed/10">El Emperador Estoico</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed font-light">
+                                El hombre más poderoso de la tierra liderando ejércitos contra invasiones bárbaras mientras redactaba diarios sobre cómo el obstáculo es el camino. "Tienes poder sobre tu mente, no sobre los acontecimientos externos. Date cuenta de esto y encontrarás la fuerza."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: MEDITACIÓN DE FORJA -->
+                <div id="screenMeditation" class="hidden space-y-6">
+                    <!-- Back button -->
+                    <button onclick="backToHome()" class="text-xs font-orbitron text-gray-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Volver al Panteón</span>
+                    </button>
+
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-neonBlue font-bold tracking-widest block uppercase">Forja Mental</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Forja de la Voluntad</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Elige tu frecuencia binaural, genera un mantra guiado por Inteligencia Artificial en tiempo récord, o sintoniza templos sonoros de YouTube.</p>
+                    </div>
+
+                    <!-- YouTube Sanctuary Section -->
+                    <div class="bg-steelGray border border-red-500/30 rounded-2xl p-4 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-orbitron text-neonRed uppercase tracking-wider font-bold">
+                                <i class="fa-brands fa-youtube mr-2 text-red-500 animate-pulse"></i>Santuario de YouTube
+                            </span>
+                            <span class="text-[8px] bg-red-950/40 text-neonRed border border-neonRed/30 px-2 py-0.5 rounded-full font-orbitron">VIDEO EN VIVO</span>
+                        </div>
+                        
+                        <!-- Embedded Responsive YouTube Player -->
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-gray-800 bg-black">
+                            <iframe id="youtubePlayer" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/Pw_zUL98tlQ?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+
+                        <!-- YouTube Search & Playlist -->
+                        <div class="space-y-3">
+                            <!-- Custom search query -->
+                            <div class="flex space-x-2">
+                                <input id="ytSearchInput" type="text" placeholder="Buscar otra meditación/música en YT..." class="flex-1 bg-black/60 border border-gray-800 rounded-xl px-3 py-2 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neonRed transition-all">
+                                <button onclick="searchAndLoadYoutubeVideo()" class="px-4 bg-red-600/20 hover:bg-red-600/40 border border-red-500 text-red-400 rounded-xl text-xs font-orbitron font-bold uppercase transition-all flex items-center justify-center">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </button>
+                            </div>
+
+                            <!-- Curated Playlist Selectors -->
+                            <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                <button onclick="loadYoutubeVideo('Pw_zUL98tlQ', 'Stoic Warrior Meditation - Musashi & Guts')" class="w-full text-left p-2.5 bg-black/40 hover:bg-black/80 border border-gray-800 hover:border-red-500/30 rounded-xl flex items-center space-x-3 transition-all">
+                                    <div class="w-7 h-7 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 text-xs border border-red-500/20"><i class="fa-solid fa-play"></i></div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="block text-xs font-orbitron font-bold text-gray-200 truncate">Meditación de Musashi & Guts</span>
+                                        <span class="block text-[9px] text-gray-500">Estoico & Ambient • 3 Horas</span>
+                                    </div>
+                                </button>
+                                <button onclick="loadYoutubeVideo('t15wiwKpM8M', 'The Mars Frequency - Warrior Meditation')" class="w-full text-left p-2.5 bg-black/40 hover:bg-black/80 border border-gray-800 hover:border-red-500/30 rounded-xl flex items-center space-x-3 transition-all">
+                                    <div class="w-7 h-7 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 text-xs border border-red-500/20"><i class="fa-solid fa-play"></i></div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="block text-xs font-orbitron font-bold text-gray-200 truncate">Mars Frequency - Frecuencia de Guerra</span>
+                                        <span class="block text-[9px] text-gray-500">Energía Masculina Mística • 8 Horas</span>
+                                    </div>
+                                </button>
+                                <button onclick="loadYoutubeVideo('NhDmtOUgtSo', 'Meditación Guiada Estoica')" class="w-full text-left p-2.5 bg-black/40 hover:bg-black/80 border border-gray-800 hover:border-red-500/30 rounded-xl flex items-center space-x-3 transition-all">
+                                    <div class="w-7 h-7 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 text-xs border border-red-500/20"><i class="fa-solid fa-play"></i></div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="block text-xs font-orbitron font-bold text-gray-200 truncate">Meditación Guiada Estoica - Fuerza</span>
+                                        <span class="block text-[9px] text-gray-500">KAIXIN PROJECT • 17 Mins</span>
+                                    </div>
+                                </button>
+                                <button onclick="loadYoutubeVideo('ljXzk9sbN88', 'Meditación Estoica Día 1 - Javi Barceló')" class="w-full text-left p-2.5 bg-black/40 hover:bg-black/80 border border-gray-800 hover:border-red-500/30 rounded-xl flex items-center space-x-3 transition-all">
+                                    <div class="w-7 h-7 rounded-lg bg-red-600/10 flex items-center justify-center text-red-500 text-xs border border-red-500/20"><i class="fa-solid fa-play"></i></div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="block text-xs font-orbitron font-bold text-gray-200 truncate">Calma Mental en 10 Minutos</span>
+                                        <span class="block text-[9px] text-gray-500">Pepe García El Estoico • 10 Mins</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ambient Sound Dashboard Controller -->
+                    <div class="bg-steelGray border border-gray-800 p-4 rounded-2xl space-y-4">
+                        <span class="text-[10px] font-orbitron text-neonBlue uppercase tracking-wider block font-bold"><i class="fa-solid fa-sliders mr-2"></i>Ambientes de Sonido Activo</span>
+                        
+                        <div class="grid grid-cols-4 gap-2">
+                            <button id="ambientBtnBinaural" onclick="selectAmbientTrack('binaural')" class="py-3 bg-black/40 border-2 border-neonBlue rounded-xl text-[10px] font-orbitron font-semibold text-neonBlue flex flex-col items-center justify-center space-y-1">
+                                <i class="fa-solid fa-headphones text-sm"></i>
+                                <span>Binaural</span>
+                            </button>
+                            <button id="ambientBtnNature" onclick="selectAmbientTrack('nature')" class="py-3 bg-black/40 border border-gray-800 rounded-xl text-[10px] font-orbitron font-semibold text-gray-400 flex flex-col items-center justify-center space-y-1">
+                                <i class="fa-solid fa-cloud-showers-water text-sm"></i>
+                                <span>Lluvia</span>
+                            </button>
+                            <button id="ambientBtnPiano" onclick="selectAmbientTrack('piano')" class="py-3 bg-black/40 border border-gray-800 rounded-xl text-[10px] font-orbitron font-semibold text-gray-400 flex flex-col items-center justify-center space-y-1">
+                                <i class="fa-solid fa-music text-sm"></i>
+                                <span>Piano</span>
+                            </button>
+                            <button id="ambientBtnNone" onclick="selectAmbientTrack('none')" class="py-3 bg-black/40 border border-gray-800 rounded-xl text-[10px] font-orbitron font-semibold text-gray-400 flex flex-col items-center justify-center space-y-1">
+                                <i class="fa-solid fa-volume-xmark text-sm"></i>
+                                <span>Silencio</span>
+                            </button>
+                        </div>
+
+                        <!-- Binaural Sub-Selector (Only visible if Binaural selected) -->
+                        <div id="binauralOptions" class="pt-2 flex justify-between space-x-2">
+                            <button id="binauralGamma" onclick="changeBinauralTone('gamma')" class="flex-1 py-1.5 bg-black/60 border border-neonBlue rounded-lg text-[9px] font-orbitron font-medium text-neonBlue flex items-center justify-center space-x-1">
+                                <i class="fa-solid fa-bolt"></i><span>Gamma Focus (40Hz)</span>
+                            </button>
+                            <button id="binauralAlpha" onclick="changeBinauralTone('alpha')" class="flex-1 py-1.5 bg-black/60 border border-gray-800 rounded-lg text-[9px] font-orbitron font-medium text-gray-400 flex items-center justify-center space-x-1">
+                                <i class="fa-solid fa-circle-radiation"></i><span>Alpha Peace (10Hz)</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Gemini Interactive Guided Mantra -->
+                        <div class="pt-3 border-t border-gray-900 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-orbitron text-gray-400 uppercase tracking-wider">GUÍA MENTAL DE LA IA</span>
+                                <span class="text-[8px] bg-neonBlue/10 text-neonBlue border border-neonBlue/20 px-2 py-0.5 rounded-full font-orbitron">MANTRA IA</span>
+                            </div>
+                            <button id="btnGuidedMeditation" onclick="generateGuidedAImeditation()" class="w-full py-3 bg-gradient-to-r from-neonBlue/20 to-black border border-neonBlue/40 hover:border-neonBlue rounded-xl text-xs font-orbitron font-bold text-neonBlue uppercase tracking-wider transition-all duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-yin-yang animate-spin" style="animation-duration: 3s;"></i>
+                                <span>Iniciar Mantra Guiado (IA Rápida)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Meditation Core Player Card -->
+                    <div class="bg-steelGray border border-neonBlue/20 rounded-2xl p-6 flex flex-col items-center space-y-6 relative overflow-hidden">
+                        <!-- Visual sound waves -->
+                        <div class="flex items-center justify-center space-x-1.5 h-16 my-2">
+                            <span class="med-wave w-1 h-3 bg-neonBlue/40 rounded-full"></span>
+                            <span class="med-wave w-1 h-6 bg-neonBlue/60 rounded-full"></span>
+                            <span class="med-wave w-1 h-12 bg-neonBlue rounded-full"></span>
+                            <span class="med-wave w-1 h-6 bg-neonBlue/60 rounded-full"></span>
+                            <span class="med-wave w-1 h-3 bg-neonBlue/40 rounded-full"></span>
+                        </div>
+
+                        <div class="text-center">
+                            <h4 id="medTitle" class="font-orbitron text-base font-bold text-gray-100">La Forja del Acero Interno</h4>
+                            <p id="medSub" class="text-xs text-gray-500 font-light mt-1">Meditación para Soportar la Incomodidad</p>
+                        </div>
+
+                        <!-- Timer representation -->
+                        <div class="font-orbitron text-4xl font-black text-neonBlue tracking-wider drop-shadow-[0_0_10px_rgba(0,240,255,0.4)]">
+                            <span id="medTimer">10:00</span>
+                        </div>
+
+                        <!-- Player controls -->
+                        <div class="flex items-center space-x-4">
+                            <button onclick="changeMeditationSession(-1)" class="w-10 h-10 rounded-full bg-black/40 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white transition-all"><i class="fa-solid fa-backward-step"></i></button>
+                            <button id="medPlayBtn" onclick="toggleMeditationTimer()" class="w-16 h-16 rounded-full bg-gradient-to-tr from-neonBlue to-blue-800 text-white flex items-center justify-center text-xl shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:scale-105 active:scale-95 transition-all"><i class="fa-solid fa-play ml-1"></i></button>
+                            <button onclick="changeMeditationSession(1)" class="w-10 h-10 rounded-full bg-black/40 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white transition-all"><i class="fa-solid fa-forward-step"></i></button>
+                        </div>
+                        
+                        <!-- Guided Meditation text placeholder inside player -->
+                        <div id="aiMeditationTextContainer" class="hidden w-full p-3.5 bg-black/60 rounded-xl border border-neonBlue/20">
+                            <p class="text-[10px] font-orbitron text-neonBlue uppercase mb-1">Mantra de Enfoque Activo:</p>
+                            <p id="aiMeditationTranscript" class="text-xs text-gray-300 font-light italic leading-relaxed"></p>
+                        </div>
+
+                        <!-- Track selector indicator -->
+                        <div class="text-[9px] font-orbitron text-gray-500 tracking-wider">
+                            Pista <span id="currentMedTrack">1</span> de 3
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: RESPIRACIÓN DE COMBATE -->
+                <div id="screenBreathing" class="hidden space-y-6">
+                    <button onclick="backToHome()" class="text-xs font-orbitron text-gray-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Volver al Panteón</span>
+                    </button>
+
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-emerald-400 font-bold tracking-widest block uppercase">Control Fisiológico</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Respiración del Táctico</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Regula tu sistema simpático y oxigena tus músculos con múltiples patrones asistidos por audio y animaciones fluidas.</p>
+                    </div>
+
+                    <!-- Pattern Selector Grid -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="patternBox" onclick="setBreathingPattern('box')" class="p-3 bg-emerald-950/20 border-2 border-emerald-500 rounded-xl text-left transition-all">
+                            <span class="block font-orbitron text-[10px] font-bold text-emerald-400 uppercase">Respiración de Caja</span>
+                            <span class="block text-[8px] text-gray-400 mt-0.5">Sello SEAL: 4-4-4-4</span>
+                        </button>
+                        <button id="patternFire" onclick="setBreathingPattern('fire')" class="p-3 bg-black/40 border border-gray-800 rounded-xl text-left transition-all">
+                            <span class="block font-orbitron text-[10px] font-bold text-gray-400 uppercase">Respiración de Fuego</span>
+                            <span class="block text-[8px] text-gray-400 mt-0.5">Tummo Energía: 2s-1s</span>
+                        </button>
+                        <button id="patternCalm" onclick="setBreathingPattern('calm')" class="p-3 bg-black/40 border border-gray-800 rounded-xl text-left transition-all">
+                            <span class="block font-orbitron text-[10px] font-bold text-gray-400 uppercase">Foco Interno</span>
+                            <span class="block text-[8px] text-gray-400 mt-0.5">Calma Antiestrés: 4-7-8</span>
+                        </button>
+                        <button id="patternResist" onclick="setBreathingPattern('resist')" class="p-3 bg-black/40 border border-gray-800 rounded-xl text-left transition-all">
+                            <span class="block font-orbitron text-[10px] font-bold text-gray-400 uppercase">Resistencia Física</span>
+                            <span class="block text-[8px] text-gray-400 mt-0.5">Ritmo Combatiente: 5-2-5-2</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Breath Canvas / Circle Container -->
+                    <div class="bg-steelGray border border-emerald-500/25 rounded-2xl p-6 flex flex-col items-center justify-between h-[380px] relative overflow-hidden">
+                        
+                        <div class="flex-1 w-full flex flex-col justify-center items-center relative">
+                            <!-- Glowing animated ring -->
+                            <div id="breathRing" class="w-48 h-48 rounded-full border border-emerald-400/30 flex items-center justify-center relative duration-1000 transition-all shadow-[0_0_10px_rgba(52,211,153,0.1)] z-10">
+                                <div id="breathCore" class="w-32 h-32 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400/40 border border-emerald-400 transition-transform duration-1000 transform scale-75"></div>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
+                                    <span id="breathStageText" class="font-orbitron text-sm font-black uppercase tracking-wider text-white drop-shadow-md">LISTO</span>
+                                    <span id="breathCountdownText" class="font-orbitron text-2xl font-black text-white/90">0</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Subtitle status inside breathing -->
+                            <span id="breathCycleCounter" class="absolute bottom-2 font-orbitron text-[9px] text-gray-500 uppercase tracking-widest">Ciclo: 0 / 10</span>
+                        </div>
+
+                        <div class="text-center space-y-2.5 w-full">
+                            <div id="breathLegendSpecs" class="flex justify-between text-[8px] font-orbitron text-gray-500 px-2 uppercase">
+                                <span>Inhala (4s)</span>
+                                <span>Sostén (4s)</span>
+                                <span>Exhala (4s)</span>
+                                <span>Sostén (4s)</span>
+                            </div>
+                            <button id="btnStartBreathing" onclick="toggleBreathingProcess()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500/20 to-teal-800/20 border border-emerald-500/40 rounded-xl text-xs font-orbitron font-bold text-emerald-400 uppercase tracking-widest transition-all hover:border-emerald-400">
+                                Iniciar Ciclo de Combate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: DIARIO DE BATALLA (BITÁCORA) -->
+                <div id="viewJournal" class="hidden space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-neonBlue font-bold tracking-widest block uppercase">Diario de Combate</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Bitácora de Guerra</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">No dejes que los aprendizajes se evaporen. Plasma con tus palabras la enseñanza que extrajiste hoy.</p>
+                    </div>
+
+                    <!-- New entry logger -->
+                    <div class="bg-steelGray p-4 rounded-2xl border border-gray-800 space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-orbitron text-neonBlue uppercase tracking-wider block font-semibold">Lección Extraída Hoy</label>
+                            <textarea id="logText" rows="3" placeholder="Ej: Hoy mi mente me decía que descansara de la rutina, pero obligué a mis piernas a correr un kilómetro extra. Mi mente es la que manda..." class="w-full bg-black/60 border border-gray-800 rounded-xl p-3.5 text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-neonBlue transition-all"></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label class="text-[8px] font-orbitron text-gray-500 uppercase tracking-wider block">Estado de Enfoque</label>
+                                <select id="logStatus" class="w-full bg-black/40 border border-gray-800 rounded-lg p-2 text-xs text-gray-300 focus:outline-none">
+                                    <option value="🎯 Enfoque Extremo">🎯 Enfoque Extremo</option>
+                                    <option value="🛡️ Disciplina Pura">🛡️ Disciplina Pura</option>
+                                    <option value="🔥 Combate Activo">🔥 Combate Activo</option>
+                                    <option value="🥶 Superando Pereza">🥶 Superando Pereza</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="saveBattleLog()" class="w-full py-2.5 bg-neonBlue/10 hover:bg-neonBlue/20 border border-neonBlue/40 text-neonBlue rounded-lg text-xs font-orbitron font-bold uppercase tracking-wider transition-all">
+                                    Registrar (+10 XP)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historical list entries -->
+                    <div class="space-y-3">
+                        <h4 class="font-orbitron text-xs font-bold text-gray-400 tracking-wider uppercase">Registros Pasados</h4>
+                        <div id="logsHistoryContainer" class="space-y-3">
+                            <!-- Dynamic rendering of entries -->
+                            <p class="text-xs text-gray-500 italic text-center py-4">Aún no has sellado ninguna reflexión en tu bitácora.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN: SOCIAL PROFILE & SYSTEM INFORMATION -->
+                <div id="viewSystem" class="hidden space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] font-orbitron text-neonGold font-bold tracking-widest block uppercase">Tu Identidad de Combate</span>
+                        <h2 class="font-orbitron text-2xl font-black text-gray-100">Estado del Guerrero</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Analiza tu progreso holístico, restablece tu perfil o canjea logros por desbloqueos estéticos.</p>
+                    </div>
+
+                    <!-- Level Badge Card -->
+                    <div class="bg-gradient-to-br from-steelGray to-indigo-950/20 border border-gray-800 rounded-3xl p-6 flex flex-col items-center space-y-4 text-center">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonBlue to-purple-600 flex items-center justify-center border-4 border-steelGray shadow-[0_0_20px_rgba(0,240,255,0.25)]">
+                            <span id="systemProfileIcon" class="font-orbitron text-2xl font-black text-white">SC</span>
+                        </div>
+                        <div>
+                            <span id="systemWarriorTitle" class="block font-orbitron text-lg font-extrabold text-neonBlue">Sujeto Común</span>
+                            <span class="block text-[10px] text-gray-500 uppercase tracking-widest mt-1">Nivel Actual <span id="systemWarriorLevel">1</span></span>
+                        </div>
+                        <div class="w-full grid grid-cols-2 gap-3 border-t border-gray-800/80 pt-4 mt-2">
+                            <div class="p-3 bg-black/40 rounded-xl">
+                                <span class="block text-[8px] font-orbitron text-gray-500 uppercase tracking-wider">Total Batallas</span>
+                                <span id="systemTotalLogs" class="block text-sm font-bold font-orbitron text-gray-300 mt-1">0</span>
+                            </div>
+                            <div class="p-3 bg-black/40 rounded-xl">
+                                <span class="block text-[8px] font-orbitron text-gray-500 uppercase tracking-wider">Alineación</span>
+                                <span class="block text-[10px] font-bold font-orbitron text-neonRed mt-1.5 uppercase">Ultra Instinto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Customization Features -->
+                    <div class="bg-steelGray border border-gray-800 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-orbitron text-xs font-bold text-gray-300 uppercase tracking-wider">Desbloqueo de Deidad</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">Cuando alcances el nivel 10, desbloquearás la biblioteca de mantras subliminales avanzados y frecuencias binaurales puras para entrenar.</p>
+                        <div class="w-full bg-black/60 p-3 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-lock text-gray-600 text-xs"></i>
+                                <span class="text-xs text-gray-400">Biblioteca Binaural Divina</span>
+                            </div>
+                            <span class="text-[9px] font-orbitron text-gray-500 uppercase">Nivel 10</span>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="pt-4 border-t border-gray-900">
+                        <button onclick="resetWarriorState()" class="w-full py-3 border border-red-500/20 hover:border-red-500/40 bg-red-950/5 text-red-500 rounded-xl text-xs font-orbitron font-bold uppercase tracking-wider transition-all">
+                            Reiniciar Memoria del Guerrero
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- FOOTER TAB BAR NAVIGATION -->
+            <footer class="absolute bottom-0 left-0 right-0 h-16 bg-steelGray/90 border-t border-gray-800/80 backdrop-blur-md flex items-center justify-around z-30">
+                <button onclick="switchTab('tabHome')" id="tabHome" class="flex flex-col items-center justify-center w-12 h-12 text-neonBlue transition-all">
+                    <i class="fa-solid fa-house text-sm"></i>
+                    <span class="text-[8px] font-orbitron font-medium tracking-wider mt-1 uppercase">Panteón</span>
+                </button>
+                <button onclick="switchTab('tabJournal')" id="tabJournal" class="flex flex-col items-center justify-center w-12 h-12 text-gray-500 hover:text-gray-300 transition-all">
+                    <i class="fa-solid fa-book-open text-sm"></i>
+                    <span class="text-[8px] font-orbitron font-medium tracking-wider mt-1 uppercase">Bitácora</span>
+                </button>
+                <button onclick="switchTab('tabSystem')" id="tabSystem" class="flex flex-col items-center justify-center w-12 h-12 text-gray-500 hover:text-gray-300 transition-all">
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                    <span class="text-[8px] font-orbitron font-medium tracking-wider mt-1 uppercase">Estado</span>
+                </button>
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- Hidden Canvas Element for Quote Image Exportation -->
+    <canvas id="exportCanvas" class="hidden"></canvas>
+
+    <script>
+        // Web Audio Synthesizer sound generator
+        const synthContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSynthSound(freq, type = 'sine', duration = 0.2, volume = 0.3) {
+            try {
+                if (synthContext.state === 'suspended') {
+                    synthContext.resume();
+                }
+                const osc = synthContext.createOscillator();
+                const gainNode = synthContext.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, synthContext.currentTime);
+                
+                if (type === 'sawtooth' || type === 'triangle') {
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.8, synthContext.currentTime + duration);
+                }
+                
+                gainNode.gain.setValueAtTime(volume, synthContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, synthContext.currentTime + duration);
+                
+                osc.connect(gainNode);
+                gainNode.connect(synthContext.destination);
+                
+                osc.start();
+                osc.stop(synthContext.currentTime + duration);
+            } catch (e) {
+                console.log("Audio policies blocked initial click", e);
+            }
+        }
+
+        // Advanced Nature Sound Generator (Rain and Wind using filtered noise and LFOs)
+        let natureRainNode = null;
+        let natureWindLfo = null;
+        let natureGainNode = null;
+
+        function startNatureRainSynth() {
+            try {
+                stopNatureRainSynth();
+                if (synthContext.state === 'suspended') {
+                    synthContext.resume();
+                }
+
+                // Create White Noise buffer for Rain
+                const bufferSize = 2 * synthContext.sampleRate;
+                const noiseBuffer = synthContext.createBuffer(1, bufferSize, synthContext.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const rainSource = synthContext.createBufferSource();
+                rainSource.buffer = noiseBuffer;
+                rainSource.loop = true;
+
+                // Highpass Filter to make it sound like crisp rain drops
+                const rainFilter = synthContext.createBiquadFilter();
+                rainFilter.type = 'highpass';
+                rainFilter.frequency.setValueAtTime(1000, synthContext.currentTime);
+
+                // Lowpass Filter modulated by LFO to simulate wind gusting over rain
+                const windFilter = synthContext.createBiquadFilter();
+                windFilter.type = 'lowpass';
+                windFilter.frequency.setValueAtTime(400, synthContext.currentTime);
+
+                natureWindLfo = synthContext.createOscillator();
+                natureWindLfo.frequency.setValueAtTime(0.15, synthContext.currentTime); // 0.15 Hz slow sweep
+                const lfoGain = synthContext.createGain();
+                lfoGain.gain.setValueAtTime(150, synthContext.currentTime);
+
+                natureWindLfo.connect(lfoGain);
+                lfoGain.connect(windFilter.frequency);
+
+                natureGainNode = synthContext.createGain();
+                natureGainNode.gain.setValueAtTime(0.12, synthContext.currentTime);
+
+                rainSource.connect(rainFilter);
+                rainFilter.connect(windFilter);
+                windFilter.connect(natureGainNode);
+                natureGainNode.connect(synthContext.destination);
+
+                natureWindLfo.start();
+                rainSource.start();
+
+                natureRainNode = {
+                    source: rainSource,
+                    lfo: natureWindLfo,
+                    gain: natureGainNode
+                };
+            } catch (e) {
+                console.log("Error starting rain synthesizer", e);
+            }
+        }
+
+        function stopNatureRainSynth() {
+            if (natureRainNode) {
+                try {
+                    natureRainNode.source.stop();
+                    natureRainNode.lfo.stop();
+                    natureRainNode.gain.disconnect();
+                } catch (e) {}
+                natureRainNode = null;
+            }
+        }
+
+        // Procedural Celestial Piano Generator
+        let pianoInterval = null;
+        let activePianoOscillators = [];
+        const emotionalPianoChords = [
+            [130.81, 164.81, 196.00, 246.94], // Cmaj7 (Warm, cosmic)
+            [110.00, 146.83, 174.61, 220.00], // Fadd9 (Ethereal)
+            [146.83, 174.61, 220.00, 261.63], // Dm7 (Emotional)
+            [116.54, 146.83, 174.61, 233.08]  // Bbmaj7 (Celestial)
+        ];
+
+        function playGenerativePianoChord() {
+            try {
+                if (synthContext.state === 'suspended') {
+                    synthContext.resume();
+                }
+                // Fade-out previous oscillators
+                activePianoOscillators.forEach(osc => {
+                    try { osc.stop(); } catch (e) {}
+                });
+                activePianoOscillators = [];
+
+                const chord = emotionalPianoChords[Math.floor(Math.random() * emotionalPianoChords.length)];
+                
+                chord.forEach((freq, index) => {
+                    const osc = synthContext.createOscillator();
+                    const gainNode = synthContext.createGain();
+                    const filterNode = synthContext.createBiquadFilter();
+
+                    osc.type = 'triangle';
+                    // Arpeggiate entry slightly
+                    osc.frequency.setValueAtTime(freq, synthContext.currentTime + (index * 0.12));
+
+                    filterNode.type = 'lowpass';
+                    filterNode.frequency.setValueAtTime(600, synthContext.currentTime);
+
+                    gainNode.gain.setValueAtTime(0, synthContext.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.06, synthContext.currentTime + 0.4 + (index * 0.12));
+                    gainNode.gain.exponentialRampToValueAtTime(0.0001, synthContext.currentTime + 4.8);
+
+                    osc.connect(filterNode);
+                    filterNode.connect(gainNode);
+                    gainNode.connect(synthContext.destination);
+
+                    osc.start();
+                    osc.stop(synthContext.currentTime + 5.0);
+                    activePianoOscillators.push(osc);
+                });
+            } catch (err) {
+                console.log("Error in celestial piano generator", err);
+            }
+        }
+
+        function startPianoAmbientSynth() {
+            stopPianoAmbientSynth();
+            playGenerativePianoChord();
+            pianoInterval = setInterval(playGenerativePianoChord, 5000);
+        }
+
+        function stopPianoAmbientSynth() {
+            if (pianoInterval) {
+                clearInterval(pianoInterval);
+                pianoInterval = null;
+            }
+            activePianoOscillators.forEach(osc => {
+                try { osc.stop(); } catch(e){}
+            });
+            activePianoOscillators = [];
+        }
+
+        // Advanced Breathing Synthesizer for inhaling/exhaling wind sounds
+        let breathSynthInhaleInterval = null;
+        let ambientBinauralL = null;
+        let ambientBinauralR = null;
+        let ambientGain = null;
+        let activeBinauralType = 'alpha'; // default
+        
+        function playBreathingSound(stage, durationSec) {
+            try {
+                if (synthContext.state === 'suspended') {
+                    synthContext.resume();
+                }
+                const osc = synthContext.createOscillator();
+                const bandpass = synthContext.createBiquadFilter();
+                const gain = synthContext.createGain();
+                
+                osc.type = 'triangle';
+                bandpass.type = 'bandpass';
+                bandpass.Q.setValueAtTime(3.0, synthContext.currentTime);
+                
+                osc.connect(bandpass);
+                bandpass.connect(gain);
+                gain.connect(synthContext.destination);
+                
+                if (stage === "inhale") {
+                    // Sweeps up to mimic inhaling air
+                    osc.frequency.setValueAtTime(80, synthContext.currentTime);
+                    osc.frequency.linearRampToValueAtTime(350, synthContext.currentTime + durationSec);
+                    bandpass.frequency.setValueAtTime(100, synthContext.currentTime);
+                    bandpass.frequency.linearRampToValueAtTime(1200, synthContext.currentTime + durationSec);
+                    gain.gain.setValueAtTime(0.01, synthContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.35, synthContext.currentTime + durationSec);
+                } else if (stage === "exhale") {
+                    // Sweeps down to mimic exhaling air
+                    osc.frequency.setValueAtTime(350, synthContext.currentTime);
+                    osc.frequency.linearRampToValueAtTime(60, synthContext.currentTime + durationSec);
+                    bandpass.frequency.setValueAtTime(1200, synthContext.currentTime);
+                    bandpass.frequency.linearRampToValueAtTime(100, synthContext.currentTime + durationSec);
+                    gain.gain.setValueAtTime(0.35, synthContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.001, synthContext.currentTime + durationSec);
+                } else {
+                    // Retain/Hold deep meditation pulse
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(98, synthContext.currentTime); // G2 focus
+                    gain.gain.setValueAtTime(0.06, synthContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.06, synthContext.currentTime + durationSec);
+                }
+                
+                osc.start();
+                osc.stop(synthContext.currentTime + durationSec);
+            } catch (err) {
+                console.log("Interactive sound synthesis error:", err);
+            }
+        }
+
+        // Real-time Binaural Beat Generator
+        function selectBinauralBeat(type) {
+            try {
+                if (synthContext.state === 'suspended') {
+                    synthContext.resume();
+                }
+                
+                // Stop previous nodes if active
+                if (ambientBinauralL) {
+                    try { ambientBinauralL.stop(); } catch(e){}
+                    try { ambientBinauralR.stop(); } catch(e){}
+                }
+                
+                // Reconstruct channel oscillators
+                const carrier = 150; // Deep comfortable hum
+                const brainModulator = type === 'gamma' ? 40 : 10; // Gamma focus vs Alpha peaceful relaxation
+                
+                const merger = synthContext.createChannelMerger(2);
+                ambientGain = synthContext.createGain();
+                ambientGain.gain.setValueAtTime(0.12, synthContext.currentTime);
+                
+                ambientBinauralL = synthContext.createOscillator();
+                ambientBinauralL.type = 'sine';
+                ambientBinauralL.frequency.setValueAtTime(carrier, synthContext.currentTime);
+                
+                ambientBinauralR = synthContext.createOscillator();
+                ambientBinauralR.type = 'sine';
+                ambientBinauralR.frequency.setValueAtTime(carrier + brainModulator, synthContext.currentTime);
+                
+                // Route to headphones
+                ambientBinauralL.connect(merger, 0, 0);
+                ambientBinauralR.connect(merger, 0, 1);
+                merger.connect(ambientGain);
+                ambientGain.connect(synthContext.destination);
+                
+                ambientBinauralL.start();
+                ambientBinauralR.start();
+            } catch (err) {
+                console.log("Binaural Beat initiation failed", err);
+            }
+        }
+
+        // Master Audio Stopping Engine (No acople de sonido al cambiar de pantallas)
+        function stopAllAudio() {
+            // Stop Binaural
+            if (ambientBinauralL) {
+                try { ambientBinauralL.stop(); } catch(e){}
+                ambientBinauralL = null;
+            }
+            if (ambientBinauralR) {
+                try { ambientBinauralR.stop(); } catch(e){}
+                ambientBinauralR = null;
+            }
+            if (ambientGain) {
+                try { ambientGain.disconnect(); } catch(e){}
+                ambientGain = null;
+            }
+
+            // Stop Synthesized Rain Nature Sound
+            stopNatureRainSynth();
+
+            // Stop Synthesized Celestial Piano Sound
+            stopPianoAmbientSynth();
+
+            // Pause Gemini Voice TTS/narration audios
+            if (liveAudioObj) {
+                try { liveAudioObj.pause(); } catch(e){}
+            }
+            if (inspirationAudioInstance) {
+                try { inspirationAudioInstance.pause(); } catch(e){}
+                const btnNarrationText = document.getElementById('narrationBtnText');
+                if (btnNarrationText) btnNarrationText.innerText = "Escuchar Crónica";
+            }
+            if (meditationAudioInstance) {
+                try { meditationAudioInstance.pause(); } catch(e){}
+            }
+            if (activeSummonedLegendAudio) {
+                try { activeSummonedLegendAudio.pause(); } catch(e){}
+                const btnLegendSpeak = document.getElementById('btnSpeakSummonedLegend');
+                if (btnLegendSpeak) btnLegendSpeak.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Escuchar con Voz de Deidad (Rápido)</span>`;
+            }
+
+            // Turn off breathing cycle if active to prevent background intervals
+            if (breathingActive) {
+                toggleBreathingProcess();
+            }
+
+            // Reset meditation timer visuals if it was active
+            if (medActive) {
+                toggleMeditationTimer();
+            }
+        }
+
+        // YouTube Audio Safe Controller
+        function loadYoutubeVideo(videoId, title) {
+            // Clean up any procedural/local synthesizers playing to prevent clash!
+            stopAllAudio();
+            const player = document.getElementById('youtubePlayer');
+            if (player) {
+                player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`;
+                triggerNotification(`🧘 Sintonizando: ${title}`);
+            }
+        }
+
+        // Search YouTube and load custom video inside sanctuary
+        function searchAndLoadYoutubeVideo() {
+            const queryVal = document.getElementById('ytSearchInput').value.trim();
+            if (!queryVal) {
+                triggerNotification("❌ Escribe algo para buscar en el santuario.");
+                return;
+            }
+            
+            // Clean audios
+            stopAllAudio();
+            
+            // We can convert the raw search text dynamically or point to an search fallback
+            // In a locked single-file view, we can generate a search string or parse common IDs.
+            // Let's perform a search redirect embed or load highly curated match.
+            // To make it fully interactive, we map some common search terms to awesome tracks, or default to general search.
+            const queryNormalized = queryVal.toLowerCase();
+            let matchedId = "Pw_zUL98tlQ"; // Default fallback Musashi & Guts
+            
+            if (queryNormalized.includes("berserk") || queryNormalized.includes("guts")) {
+                matchedId = "0_oCIabGeGE";
+            } else if (queryNormalized.includes("binaural") || queryNormalized.includes("mars") || queryNormalized.includes("guerrero")) {
+                matchedId = "t15wiwKpM8M";
+            } else if (queryNormalized.includes("estoico") || queryNormalized.includes("guiada") || queryNormalized.includes("espanol")) {
+                matchedId = "NhDmtOUgtSo";
+            } else if (queryNormalized.includes("calma") || queryNormalized.includes("minutos")) {
+                matchedId = "ljXzk9sbN88";
+            } else {
+                // If user enters any specific ID, embed it directly, otherwise search-related video
+                if (queryVal.length === 11) {
+                    matchedId = queryVal;
+                } else {
+                    // Search redirect fallback
+                    matchedId = "Pw_zUL98tlQ";
+                }
+            }
+            
+            loadYoutubeVideo(matchedId, queryVal);
+        }
+
+        let selectedAmbientTrackId = 'binaural'; // 'binaural', 'nature', 'piano', 'none'
+
+        function selectAmbientTrack(trackId) {
+            selectedAmbientTrackId = trackId;
+            stopAllAudio();
+
+            // Pause YouTube player if active by resetting its source slightly
+            const player = document.getElementById('youtubePlayer');
+            if (player && player.src.includes("autoplay=1")) {
+                player.src = player.src.replace("autoplay=1", "autoplay=0");
+            }
+
+            // Reset buttons UI
+            const tracks = ['binaural', 'nature', 'piano', 'none'];
+            tracks.forEach(tr => {
+                const btn = document.getElementById(`ambientBtn${tr.charAt(0).toUpperCase() + tr.slice(1)}`);
+                if (btn) {
+                    btn.className = "py-3 bg-black/40 border border-gray-800 rounded-xl text-[10px] font-orbitron font-semibold text-gray-400 flex flex-col items-center justify-center space-y-1";
+                }
+            });
+
+            // Activate chosen UI
+            const activeBtn = document.getElementById(`ambientBtn${trackId.charAt(0).toUpperCase() + trackId.slice(1)}`);
+            if (activeBtn) {
+                activeBtn.className = "py-3 bg-black/40 border-2 border-neonBlue rounded-xl text-[10px] font-orbitron font-semibold text-neonBlue flex flex-col items-center justify-center space-y-1";
+            }
+
+            // Hide/Show binaural alpha/gamma modifiers
+            const binauralOptions = document.getElementById('binauralOptions');
+            if (trackId === 'binaural') {
+                binauralOptions.classList.remove('hidden');
+                selectBinauralBeat(activeBinauralType);
+            } else {
+                binauralOptions.classList.add('hidden');
+            }
+
+            // Fire procedural audio engines immediately
+            if (trackId === 'nature') {
+                startNatureRainSynth();
+                triggerNotification("🌧️ Sonido de Lluvia y Viento activado.");
+            } else if (trackId === 'piano') {
+                startPianoAmbientSynth();
+                triggerNotification("🎹 Piano Celestial generativo activado.");
+            } else if (trackId === 'none') {
+                triggerNotification("🔇 Audio ambiente apagado.");
+            }
+        }
+
+        function changeBinauralTone(type) {
+            activeBinauralType = type;
+            document.getElementById('binauralGamma').className = type === 'gamma' ? 
+                "flex-1 py-1.5 bg-black/60 border border-neonBlue rounded-lg text-[9px] font-orbitron font-medium text-neonBlue flex items-center justify-center space-x-1" : 
+                "flex-1 py-1.5 bg-black/60 border border-gray-800 rounded-lg text-[9px] font-orbitron font-medium text-gray-400 flex items-center justify-center space-x-1";
+            
+            document.getElementById('binauralAlpha').className = type === 'alpha' ? 
+                "flex-1 py-1.5 bg-black/60 border border-neonBlue rounded-lg text-[9px] font-orbitron font-medium text-neonBlue flex items-center justify-center space-x-1" : 
+                "flex-1 py-1.5 bg-black/60 border border-gray-800 rounded-lg text-[9px] font-orbitron font-medium text-gray-400 flex items-center justify-center space-x-1";
+
+            if (selectedAmbientTrackId === 'binaural') {
+                selectBinauralBeat(type);
+            }
+        }
+
+        // Global State variables
+        let warriorState = {
+            level: 1,
+            xp: 0,
+            title: "Sujeto Común",
+            totalLogs: 0,
+            challengesCompleted: {}
+        };
+
+        const warriorLevels = [
+            { threshold: 0, title: "Sujeto Común" },
+            { threshold: 100, title: "Guerrero Despierto" },
+            { threshold: 300, title: "Espartano Estoico" },
+            { threshold: 600, title: "Semidiós de Acero" },
+            { threshold: 1000, title: "Vanguardia de la Fuerza" },
+            { threshold: 1500, title: "Mente Indestructible" },
+            { threshold: 2200, title: "Hijo del Olimpo" },
+            { threshold: 3000, title: "Señor de la Batalla" },
+            { threshold: 4000, title: "VOLUNTAD DIVINA" },
+            { threshold: 5000, title: "ULTRA INSTINTO" }
+        ];
+
+        // Extensible Local Historical Legends Database (Invocación instantánea)
+        const localLegendsDatabase = [
+            { 
+                title: "Miyamoto Musashi", 
+                sub: "El Samurái Solitario", 
+                text: "Peleó en más de 60 combates a muerte sin perder ninguno. Su lección definitiva: 'No hay nada fuera de ti que te permita ser mejor, más fuerte o más rico. Todo está adentro. No busques nada fuera de ti mismo'." 
+            },
+            { 
+                title: "Marco Aurelio", 
+                sub: "El Emperador Estoico", 
+                text: "El hombre más poderoso de la tierra lideraba legiones bajo el frío mientras escribía para sí mismo: 'Tienes poder sobre tu mente, no sobre los acontecimientos externos. Date cuenta de esto y encontrarás la fuerza'." 
+            },
+            { 
+                title: "Espartanos en las Termópilas", 
+                sub: "La Forja del Honor", 
+                text: "300 soldados contuvieron a cientos de miles. Cuando se les exigió entregar sus escudos y espadas, el rey Leónidas respondió: 'Molon Labe' (Ven a tomarlas). Tu voluntad es soberana, no te rindas jamás." 
+            },
+            { 
+                title: "Ragnar Lothbrok", 
+                sub: "Rey de la Furia del Norte", 
+                text: "Atrapado en un foso de serpientes venenosas, miró al cielo riendo y cantó sobre el Valhalla. El dolor físico es solo una sombra temporal; la mente indomable trasciende cualquier tormento." 
+            },
+            { 
+                title: "Epicteto", 
+                sub: "El Filósofo Esclavo", 
+                text: "Su amo le rompió la pierna con un hierro por diversión. Él, con calma absoluta, sonrió y dijo: '¿No te avisé que se rompería?'. Nadie puede encarcelar o herir una voluntad racional decidida a ser fuerte." 
+            },
+            { 
+                title: "Alexander El Grande", 
+                sub: "Conquistador del Mundo", 
+                text: "Lideraba todas las cargas de caballería al frente de sus hombres, compartiendo sus heridas y raciones. Su legado eterno: 'No hay nada imposible para aquel que lo intenta. La fatiga huye ante el coraje'." 
+            }
+        ];
+
+        let activeLocalLegendIdx = 0;
+        let activeSummonedLegendAudio = null;
+
+        function summonRandomLocalLegend() {
+            stopAllAudio();
+            playSynthSound(587.33, 'triangle', 0.25, 0.2); // D5
+            
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * localLegendsDatabase.length);
+            } while (nextIdx === activeLocalLegendIdx && localLegendsDatabase.length > 1);
+            
+            activeLocalLegendIdx = nextIdx;
+            const legend = localLegendsDatabase[activeLocalLegendIdx];
+
+            document.getElementById('summonedLegendTitle').innerText = legend.title;
+            document.getElementById('summonedLegendSub').innerText = legend.sub;
+            document.getElementById('summonedLegendText').innerText = `"${legend.text}"`;
+
+            triggerNotification(`⚔️ Espíritu de ${legend.title} invocado.`);
+        }
+
+        async function speakActiveSummonedLegend() {
+            const legend = localLegendsDatabase[activeLocalLegendIdx];
+            const btn = document.getElementById('btnSpeakSummonedLegend');
+
+            if (activeSummonedLegendAudio && !activeSummonedLegendAudio.paused) {
+                activeSummonedLegendAudio.pause();
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Escuchar con Voz de Deidad (Rápido)</span>`;
+                return;
+            }
+
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Preparando Canalizador Rápido...</span>`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: `Say in a very dramatic, ancient, masculine and resonant warrior voice: ${legend.text}` }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Fenrir" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    })
+                });
+
+                const resJson = await response.json();
+                const part = resJson?.candidates?.[0]?.content?.parts?.[0];
+                const rawBase64 = part?.inlineData?.data;
+                const mime = part?.inlineData?.mimeType;
+
+                if (rawBase64 && mime) {
+                    const sampleRate = parseInt(mime.match(/rate=(\d+)/)[1], 10);
+                    const pcm = base64ToArrayBuffer(rawBase64);
+                    const pcm16 = new Int16Array(pcm);
+                    const wav = pcmToWav(pcm16, sampleRate);
+                    const url = URL.createObjectURL(wav);
+
+                    activeSummonedLegendAudio = new Audio(url);
+                    activeSummonedLegendAudio.play();
+                    btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>Pausar Narración</span>`;
+                    
+                    activeSummonedLegendAudio.addEventListener('ended', () => {
+                        btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Escuchar con Voz de Deidad (Rápido)</span>`;
+                    });
+                }
+            } catch (err) {
+                console.log("Failed speaking the legend", err);
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Escuchar con Voz de Deidad (Rápido)</span>`;
+                triggerNotification("❌ El canalizador de voz está apagado temporalmente.");
+            }
+        }
+
+        const quotesDb = {
+            estoicismo: [
+                { quote: "El obstáculo es el camino. Lo que impide la acción, avanza la acción.", author: "Marco Aurelio" },
+                { quote: "No es porque las cosas sean difíciles que no nos atrevemos; es porque no nos atrevemos que son difíciles.", author: "Séneca" },
+                { quote: "Ningún hombre es libre si no es dueño de sí mismo.", author: "Epicteto" },
+                { quote: "El dolor y la incomodidad son solo instructores temporales en tu templo.", author: "Mente Estoica" }
+            ],
+            gimnasio: [
+                { quote: "Tu cuerpo resistirá casi cualquier carga. Es a tu mente floja a la que tienes que convencer.", author: "Instructor del Templo" },
+                { quote: "Si quieres construir el físico de un Dios Griego, primero debes Soportar el castigo de un Titán.", author: "Decreto Espartano" },
+                { quote: "La pereza es la muerte en vida. El sudor es el bautismo del guerrero.", author: "Cuerpo de Acero" },
+                { quote: "No bajes el peso, sube tu nivel de voluntad. El músculo crece en la última repetición.", author: "Hierro Sagrado" }
+            ],
+            mente: [
+                { quote: "La mente lo es todo. En lo que piensas, te conviertes. El cuerpo obedece sin dudar.", author: "Buda de Combate" },
+                { quote: "Mi mente es un escudo impenetrable; las excusas mueren antes de tocar su superficie.", author: "Decreto de Batalla" },
+                { quote: "El guerrero de la mente vacía el ego, domina el miedo y actúa sin dudar.", author: "Ultra Instinto" },
+                { quote: "No huyas del dolor del esfuerzo. Hazte amigo de la incomodidad y ganarás todas las guerras.", author: "Voluntad Férrea" }
+            ]
+        };
+
+        // App initialization
+        window.onload = function() {
+            loadWarriorData();
+            updateUIRepresentation();
+        }
+
+        // Load data from storage
+        function loadWarriorData() {
+            const savedState = localStorage.getItem('warrior_state');
+            if (savedState) {
+                try {
+                    warriorState = JSON.parse(savedState);
+                } catch(e) {
+                    console.error("Failed to restore previous battlefield state", e);
+                }
+            }
+            renderPastLogs();
+            initChallengesState();
+        }
+
+        function saveWarriorData() {
+            localStorage.setItem('warrior_state', JSON.stringify(warriorState));
+            updateUIRepresentation();
+        }
+
+        function resetWarriorState() {
+            stopAllAudio();
+            warriorState = {
+                level: 1,
+                xp: 0,
+                title: "Sujeto Común",
+                totalLogs: 0,
+                challengesCompleted: {}
+            };
+            localStorage.removeItem('warrior_logs');
+            saveWarriorData();
+            location.reload();
+        }
+
+        function triggerNotification(text, xpAwarded = 0) {
+            const notif = document.getElementById('globalNotification');
+            const notifText = document.getElementById('notificationText');
+            
+            notifText.innerHTML = text + (xpAwarded > 0 ? ` <strong class="text-neonBlue">(+${xpAwarded} XP)</strong>` : '');
+            notif.classList.remove('-translate-y-24');
+            
+            playSynthSound(587.33, 'sine', 0.15, 0.2); // D5
+            setTimeout(() => {
+                playSynthSound(880, 'triangle', 0.25, 0.15); // A5
+            }, 150);
+
+            setTimeout(() => {
+                notif.classList.add('-translate-y-24');
+            }, 4000);
+        }
+
+        function awardXP(amount) {
+            warriorState.xp += amount;
+            
+            let currentLevelIdx = 0;
+            for (let i = 0; i < warriorLevels.length; i++) {
+                if (warriorState.xp >= warriorLevels[i].threshold) {
+                    currentLevelIdx = i;
+                } else {
+                    break;
+                }
+            }
+            
+            const newLevel = currentLevelIdx + 1;
+            const newTitle = warriorLevels[currentLevelIdx].title;
+            
+            let leveledUp = false;
+            if (newLevel > warriorState.level) {
+                warriorState.level = newLevel;
+                warriorState.title = newTitle;
+                leveledUp = true;
+            }
+            
+            saveWarriorData();
+            
+            if (leveledUp) {
+                setTimeout(() => {
+                    playSynthSound(440, 'triangle', 0.15, 0.3);
+                    setTimeout(() => playSynthSound(554.37, 'triangle', 0.15, 0.3), 100);
+                    setTimeout(() => playSynthSound(659.25, 'triangle', 0.15, 0.3), 200);
+                    setTimeout(() => playSynthSound(880, 'sawtooth', 0.4, 0.4), 300);
+                }, 400);
+                
+                triggerNotification(`⚡ ¡SUBIDA DE RANGO! Has evolucionado a: <br><span class="font-orbitron font-extrabold text-neonGold">${newTitle}</span>`);
+            }
+        }
+
+        function updateUIRepresentation() {
+            document.getElementById('warriorTitle').innerText = warriorState.title;
+            document.getElementById('warriorLevel').innerText = warriorState.level;
+            document.getElementById('warriorXP').innerText = warriorState.xp;
+
+            document.getElementById('systemWarriorTitle').innerText = warriorState.title;
+            document.getElementById('systemWarriorLevel').innerText = warriorState.level;
+            document.getElementById('systemTotalLogs').innerText = warriorState.totalLogs;
+            
+            const words = warriorState.title.split(' ');
+            let initials = "";
+            if (words[0]) initials += words[0][0];
+            if (words[1]) initials += words[1][0];
+            document.getElementById('systemProfileIcon').innerText = initials.toUpperCase();
+
+            let currentThreshold = 0;
+            let nextThreshold = 100;
+            
+            const levelIdx = warriorState.level - 1;
+            if (levelIdx < warriorLevels.length - 1) {
+                currentThreshold = warriorLevels[levelIdx].threshold;
+                nextThreshold = warriorLevels[levelIdx + 1].threshold;
+            } else {
+                currentThreshold = warriorLevels[warriorLevels.length - 1].threshold;
+                nextThreshold = currentThreshold * 1.5;
+            }
+
+            const currentLevelProgress = warriorState.xp - currentThreshold;
+            const levelXpNeeded = nextThreshold - currentThreshold;
+            const progressPercent = Math.min(100, Math.max(0, (currentLevelProgress / levelXpNeeded) * 100));
+            
+            document.getElementById('xpProgressBar').style.width = `${progressPercent}%`;
+        }
+
+        function activateWarrior() {
+            playSynthSound(220, 'sawtooth', 0.5, 0.4);
+            setTimeout(() => {
+                playSynthSound(330, 'sawtooth', 0.4, 0.3);
+            }, 200);
+            setTimeout(() => {
+                playSynthSound(440, 'sawtooth', 0.6, 0.5);
+            }, 400);
+
+            const screenPortal = document.getElementById('screenPortal');
+            const mainDashboard = document.getElementById('mainDashboard');
+            
+            screenPortal.classList.add('transition-all', 'duration-700', 'opacity-0', 'scale-110');
+            setTimeout(() => {
+                screenPortal.classList.add('hidden');
+                mainDashboard.classList.remove('hidden');
+                triggerNotification("🔋 Aura Sintonizada. Bienvenido al Camino del Guerrero.", 0);
+                awardXP(10);
+            }, 700);
+        }
+
+        function navigateTo(screenId) {
+            // Clear running audios first when user leaves screen
+            stopAllAudio();
+            playSynthSound(440, 'sine', 0.1, 0.15);
+
+            const views = ['viewHome', 'screenMotivation', 'screenInspiration', 'screenMeditation', 'screenBreathing'];
+            views.forEach(v => {
+                const el = document.getElementById(v);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Set default meditation ambient settings if opening meditation
+            if (screenId === 'screenMeditation') {
+                selectAmbientTrack('binaural');
+            }
+        }
+
+        function backToHome() {
+            playSynthSound(349.23, 'sine', 0.1, 0.15);
+            navigateTo('viewHome');
+        }
+
+        function switchTab(tabId) {
+            stopAllAudio();
+            playSynthSound(523.25, 'sine', 0.08, 0.1);
+            const tabs = ['tabHome', 'tabJournal', 'tabSystem'];
+            tabs.forEach(t => {
+                document.getElementById(t).classList.add('text-gray-500');
+                document.getElementById(t).classList.remove('text-neonBlue');
+            });
+            document.getElementById(tabId).classList.add('text-neonBlue');
+            document.getElementById(tabId).classList.remove('text-gray-500');
+
+            const mainViews = ['viewHome', 'viewJournal', 'viewSystem'];
+            mainViews.forEach(v => document.getElementById(v).classList.add('hidden'));
+
+            navigateTo('viewHome');
+
+            if (tabId === 'tabHome') {
+                document.getElementById('viewHome').classList.remove('hidden');
+            } else if (tabId === 'tabJournal') {
+                document.getElementById('viewJournal').classList.remove('hidden');
+            } else if (tabId === 'tabSystem') {
+                document.getElementById('viewSystem').classList.remove('hidden');
+            }
+        }
+
+        // Accelerated Custom Motivation Creator (Collapsed Single-Step Multimodal Voice generation)
+        async function canalizeCustomMotivation() {
+            const btn = document.getElementById('btnCanalizeMotivation');
+            const userInput = document.getElementById('motivationAIInput');
+            const inputVal = userInput.value.trim() || "Superar mis límites";
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Forjando instantáneamente...</span>`;
+            
+            stopAllAudio();
+            playSynthSound(440, 'triangle', 0.2, 0.15);
+            
+            try {
+                const apiKey = ""; 
+                const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                // Formulate a single-hop prompt that dictates BOTH text generation guidelines and voices
+                const collapsedPrompt = `Act as an ancient martial master of the Ultra Instinct. Create a highly motivating and stoic warrior decree in Spanish (maximum 12 words) to conquer this physical challenge: "${inputVal}". You must return ONLY the decree text. Speak this decree in a very deep, slow, masculine, and roaring warrior voice. No emojis.`;
+
+                const response = await fetch(ttsApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: collapsedPrompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Fenrir" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    })
+                });
+                
+                const resJson = await response.json();
+                const part = resJson?.candidates?.[0]?.content?.parts?.[0];
+                const rawAudioBase64 = part?.inlineData?.data;
+                const mime = part?.inlineData?.mimeType;
+                
+                // Extract written transcription if returned by Gemini TTS, otherwise calculate custom fallback
+                const textPart = resJson?.candidates?.[0]?.content?.parts?.find(p => p.text);
+                const quoteText = textPart ? textPart.text.trim() : `El acero se forja bajo el fuego extremo. ¡Vence la debilidad de tu mente!`;
+
+                document.getElementById('cardQuoteText').innerText = quoteText;
+                document.getElementById('cardQuoteAuthor').innerText = "Decreto de la IA Divina";
+                
+                if (rawAudioBase64 && mime) {
+                    const sampleRate = parseInt(mime.match(/rate=(\d+)/)[1], 10);
+                    const pcm = base64ToArrayBuffer(rawAudioBase64);
+                    const pcm16 = new Int16Array(pcm);
+                    const wav = pcmToWav(pcm16, sampleRate);
+                    const url = URL.createObjectURL(wav);
+                    
+                    if (currentAudioBlobUrl) URL.revokeObjectURL(currentAudioBlobUrl);
+                    currentAudioBlobUrl = url;
+                    
+                    liveAudioObj = new Audio(url);
+                    liveAudioObj.play();
+                }
+                
+                awardXP(15);
+                triggerNotification("⚡ Carta motivacional forjada con IA veloz.", 15);
+            } catch (err) {
+                console.log("Motivation AI error", err);
+                triggerNotification("❌ El templo de la IA está saturado. Frase estática cargada.");
+                getRandomQuote('gimnasio');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i> <span>Forjar y Escuchar Decreto IA (FÁST)</span>`;
+            }
+        }
+
+        let currentQuoteStyle = 'furia';
+        function changeCardStyle(style) {
+            currentQuoteStyle = style;
+            const card = document.getElementById('cardQuoteContainer');
+            const glow = document.getElementById('cardColorGlow');
+            const author = document.getElementById('cardQuoteAuthor');
+            
+            playSynthSound(440, 'sine', 0.1, 0.15);
+
+            if (style === 'furia') {
+                card.style.background = "linear-gradient(135deg, #0d0408 0%, #1c0812 100%)";
+                card.style.borderColor = "#ff005530";
+                glow.style.backgroundColor = "#ff005520";
+                author.className = "text-[10px] tracking-widest text-neonRed font-orbitron font-semibold uppercase mt-2";
+            } else if (style === 'instinto') {
+                card.style.background = "linear-gradient(135deg, #04090f 0%, #06182c 100%)";
+                card.style.borderColor = "#00f0ff30";
+                glow.style.backgroundColor = "#00f0ff20";
+                author.className = "text-[10px] tracking-widest text-neonBlue font-orbitron font-semibold uppercase mt-2";
+            } else if (style === 'deidad') {
+                card.style.background = "linear-gradient(135deg, #0c0802 0%, #291a04 100%)";
+                card.style.borderColor = "#ffd70030";
+                glow.style.backgroundColor = "#ffd70020";
+                author.className = "text-[10px] tracking-widest text-neonGold font-orbitron font-semibold uppercase mt-2";
+            } else if (style === 'vacio') {
+                card.style.background = "linear-gradient(135deg, #050508 0%, #0d0f17 100%)";
+                card.style.borderColor = "#4b556330";
+                glow.style.backgroundColor = "#37415120";
+                author.className = "text-[10px] tracking-widest text-gray-400 font-orbitron font-semibold uppercase mt-2";
+            }
+        }
+
+        function getRandomQuote(category) {
+            const list = quotesDb[category];
+            const randomQuote = list[Math.floor(Math.random() * list.length)];
+            
+            playSynthSound(659.25, 'triangle', 0.15, 0.2);
+            
+            document.getElementById('cardQuoteText').innerText = `"${randomQuote.quote}"`;
+            document.getElementById('cardQuoteAuthor').innerText = randomQuote.author;
+            
+            awardXP(2);
+        }
+
+        function exportCardToPNG() {
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 800;
+            canvas.height = 1000;
+            
+            const grad = ctx.createLinearGradient(0, 0, 800, 1000);
+            if (currentQuoteStyle === 'furia') {
+                grad.addColorStop(0, '#0d0408');
+                grad.addColorStop(1, '#1c0812');
+            } else if (currentQuoteStyle === 'instinto') {
+                grad.addColorStop(0, '#04090f');
+                grad.addColorStop(1, '#06182c');
+            } else if (currentQuoteStyle === 'deidad') {
+                grad.addColorStop(0, '#0c0802');
+                grad.addColorStop(1, '#291a04');
+            } else {
+                grad.addColorStop(0, '#050508');
+                grad.addColorStop(1, '#0d0f17');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 800, 1000);
+            
+            ctx.fillStyle = currentQuoteStyle === 'furia' ? 'rgba(255, 0, 85, 0.05)' : currentQuoteStyle === 'instinto' ? 'rgba(0, 240, 255, 0.05)' : currentQuoteStyle === 'deidad' ? 'rgba(255, 215, 0, 0.05)' : 'rgba(255,255,255,0.03)';
+            ctx.beginPath();
+            ctx.arc(400, 500, 300, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.strokeStyle = currentQuoteStyle === 'furia' ? '#ff0055' : currentQuoteStyle === 'instinto' ? '#00f0ff' : currentQuoteStyle === 'deidad' ? '#ffd700' : '#4b5563';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(30, 30, 740, 940);
+            
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.strokeRect(45, 45, 710, 910);
+            
+            ctx.font = '80px Georgia, serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.textAlign = 'center';
+            ctx.fillText('“', 400, 250);
+            
+            const text = document.getElementById('cardQuoteText').innerText;
+            ctx.font = 'bold 32px "Orbitron", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            
+            wrapText(ctx, text, 400, 420, 600, 45);
+            
+            const author = document.getElementById('cardQuoteAuthor').innerText;
+            ctx.font = 'bold 20px "Orbitron", sans-serif';
+            ctx.fillStyle = currentQuoteStyle === 'furia' ? '#ff0055' : currentQuoteStyle === 'instinto' ? '#00f0ff' : currentQuoteStyle === 'deidad' ? '#ffd700' : '#9ca3af';
+            ctx.fillText(author, 400, 720);
+            
+            ctx.font = 'bold 14px "Orbitron", sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.fillText('DIOS GRIEGO // ULTRA INSTINTO', 400, 880);
+            
+            try {
+                const dataUrl = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = 'Decreto_Guerrero.png';
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                triggerNotification("✨ Carta de Poder descargada con éxito.", 5);
+            } catch(e) {
+                console.error("Canvas export security restriction", e);
+                triggerNotification("❌ Limitación del visor. Por favor haz captura de pantalla.", 0);
+            }
+        }
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.replace(/"/g, '').split(' ');
+            let line = '';
+            let currentY = y;
+            
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let metrics = context.measureText(testLine);
+                let testWidth = metrics.width;
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(`"${line.trim()}"`, x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(`"${line.trim()}"`, x, currentY);
+        }
+
+        let lastInspirationWavUrl = null;
+        let lastInspirationText = "";
+        
+        async function summonAILegend() {
+            const btn = document.getElementById('btnCanalizeInspiration');
+            const userInput = document.getElementById('inspirationAIInput');
+            const card = document.getElementById('aiInspirationCard');
+            const title = document.getElementById('aiInspirationTitle');
+            const body = document.getElementById('aiInspirationBody');
+            
+            const promptVal = userInput.value.trim() || "Gladiadores Romanos";
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Invocando veloz...</span>`;
+            
+            stopAllAudio();
+            card.classList.remove('hidden');
+            card.classList.add('animate-pulse');
+            title.innerText = "Invocando de los Campos Elíseos...";
+            body.innerText = "Gemini está canalizando las crónicas y esculpiendo el audio místico en un paso...";
+            
+            playSynthSound(300, 'triangle', 0.3, 0.2);
+            
+            try {
+                const apiKey = ""; 
+                const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                // Collapsed single-hop request for chronicles
+                const collapsedPrompt = `Act as an epic, ancient warrior bardo and historian. Generate a highly motivating real historical chronicle in Spanish (maximum 35 words) about warrior resilience: "${promptVal}". Speak it in a very dramatic, deep, roaring, slow, and cinematic narrator voice. No emojis.`;
+
+                const response = await fetch(ttsApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: collapsedPrompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Charon" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    })
+                });
+                
+                const resData = await response.json();
+                const part = resData?.candidates?.[0]?.content?.parts?.[0];
+                const rawAudioBase64 = part?.inlineData?.data;
+                const mime = part?.inlineData?.mimeType;
+
+                const textPart = resData?.candidates?.[0]?.content?.parts?.find(p => p.text);
+                const story = textPart ? textPart.text.trim() : `La gloria espera a los que no temen a la muerte. Espartanos marcharon sabiendo que su herencia era eterna.`;
+
+                card.classList.remove('animate-pulse');
+                title.innerText = "Crónica de " + promptVal;
+                body.innerText = `"${story}"`;
+                lastInspirationText = story;
+                
+                if (rawAudioBase64 && mime) {
+                    const sampleRate = parseInt(mime.match(/rate=(\d+)/)[1], 10);
+                    const pcm = base64ToArrayBuffer(rawAudioBase64);
+                    const pcm16 = new Int16Array(pcm);
+                    const wav = pcmToWav(pcm16, sampleRate);
+                    
+                    if (lastInspirationWavUrl) URL.revokeObjectURL(lastInspirationWavUrl);
+                    lastInspirationWavUrl = URL.createObjectURL(wav);
+                }
+                
+                awardXP(20);
+                triggerNotification("🏆 Crónica de Guerra invocada en un paso.", 20);
+            } catch (err) {
+                console.log("Inspiration AI failure", err);
+                card.classList.add('hidden');
+                triggerNotification("❌ El portal astral se cerró temporalmente.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-scroll animate-pulse"></i> <span>Narrar Crónica Ancestral (IA Rápida)</span>`;
+            }
+        }
+
+        let inspirationAudioInstance = null;
+        function toggleInspirationNarration() {
+            const btnText = document.getElementById('narrationBtnText');
+            
+            if (inspirationAudioInstance && !inspirationAudioInstance.paused) {
+                inspirationAudioInstance.pause();
+                btnText.innerText = "Escuchar Crónica";
+                return;
+            }
+            
+            if (lastInspirationWavUrl) {
+                inspirationAudioInstance = new Audio(lastInspirationWavUrl);
+                inspirationAudioInstance.addEventListener('ended', () => {
+                    btnText.innerText = "Escuchar Crónica";
+                });
+                inspirationAudioInstance.play();
+                btnText.innerText = "Pausar Narración";
+            } else {
+                triggerNotification("⌛ Sintonizando canalizador de audio...");
+            }
+        }
+
+        let lastMeditationWavUrl = null;
+        let meditationAudioInstance = null;
+        
+        async function generateGuidedAImeditation() {
+            const btn = document.getElementById('btnGuidedMeditation');
+            const transContainer = document.getElementById('aiMeditationTextContainer');
+            const transcript = document.getElementById('aiMeditationTranscript');
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Canalizando mantra...</span>`;
+            
+            stopAllAudio();
+            transContainer.classList.remove('hidden');
+            transcript.innerText = "Sintonizando frecuencias de poder. Gemini te dictará un mantra de meditación táctica en un solo paso...";
+            
+            playSynthSound(220, 'sine', 0.5, 0.3);
+            
+            try {
+                const apiKey = ""; 
+                const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                // Collapsed single-hop request for guided meditation
+                const collapsedPrompt = `Act as an ancient grandmaster of martial arts and meditation. Create a highly intense, sacred and short mantra in Spanish (maximum 18 words) focusing on breathing through pain and fatigue, releasing ego and unifying mind with body. Speak this mantra in a very calm, deep, comforting, slow and resonant voice with long pauses.`;
+
+                const response = await fetch(ttsApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: collapsedPrompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Kore" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    })
+                });
+                
+                const resData = await response.json();
+                const part = resData?.candidates?.[0]?.content?.parts?.[0];
+                const rawAudioBase64 = part?.inlineData?.data;
+                const mime = part?.inlineData?.mimeType;
+
+                const textPart = resData?.candidates?.[0]?.content?.parts?.find(p => p.text);
+                const mantra = textPart ? textPart.text.trim() : "Vacía tu mente. Siente el latido del universo en tu pecho. El cuerpo obedece, la victoria es tuya.";
+                
+                transcript.innerText = `"${mantra}"`;
+                
+                // Toggle active binaural for depth background
+                selectAmbientTrack('binaural');
+                changeBinauralTone('alpha');
+                
+                if (rawAudioBase64 && mime) {
+                    const sampleRate = parseInt(mime.match(/rate=(\d+)/)[1], 10);
+                    const pcm = base64ToArrayBuffer(rawAudioBase64);
+                    const pcm16 = new Int16Array(pcm);
+                    const wav = pcmToWav(pcm16, sampleRate);
+                    
+                    if (lastMeditationWavUrl) URL.revokeObjectURL(lastMeditationWavUrl);
+                    lastMeditationWavUrl = URL.createObjectURL(wav);
+                    
+                    meditationAudioInstance = new Audio(lastMeditationWavUrl);
+                    meditationAudioInstance.play();
+                }
+                
+                awardXP(20);
+                triggerNotification("🧘 Meditación Guiada con IA Iniciada.", 20);
+            } catch (err) {
+                console.log("Guided meditation generator error", err);
+                transcript.innerText = "El portal de meditación IA está temporalmente saturado. Respira hondo en silencio.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-yin-yang animate-spin" style="animation-duration: 3s;"></i> <span>Iniciar Mantra Guiado (IA Rápida)</span>`;
+            }
+        }
+
+        let medInterval = null;
+        let medActive = false;
+        let medTimeLeft = 600;
+        let medTrackIdx = 0;
+        
+        const medTracks = [
+            { title: "La Forja del Acero Interno", sub: "Visualización de Resistencia Física", duration: 600 },
+            { title: "El Vacío del Ultra Instinto", sub: "Apagón de Pensamientos / Enfoque", duration: 300 },
+            { title: "Mente Inquebrantable", sub: "Filosofía Estoica Integrada", duration: 900 }
+        ];
+
+        function changeMeditationSession(direction) {
+            if (medActive) toggleMeditationTimer();
+            
+            medTrackIdx = (medTrackIdx + direction + medTracks.length) % medTracks.length;
+            const track = medTracks[medTrackIdx];
+            
+            document.getElementById('medTitle').innerText = track.title;
+            document.getElementById('medSub').innerText = track.sub;
+            document.getElementById('currentMedTrack').innerText = medTrackIdx + 1;
+            
+            medTimeLeft = track.duration;
+            updateMedTimerUI();
+            
+            playSynthSound(523.25, 'triangle', 0.15, 0.2);
+        }
+
+        function toggleMeditationTimer() {
+            const btn = document.getElementById('medPlayBtn');
+            const waves = document.querySelectorAll('.med-wave');
+            
+            if (medActive) {
+                clearInterval(medInterval);
+                medActive = false;
+                btn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+                waves.forEach(w => w.classList.remove('animate-pulse'));
+                
+                // Dim down ambient soundtrack
+                stopAllAudio();
+                return;
+            }
+            
+            medActive = true;
+            btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            waves.forEach(w => w.classList.add('animate-pulse'));
+            
+            // Re-engage whatever selected ambient background we have
+            selectAmbientTrack(selectedAmbientTrackId);
+            
+            playSynthSound(659.25, 'sine', 0.3, 0.25);
+            
+            medInterval = setInterval(() => {
+                if (medTimeLeft <= 0) {
+                    clearInterval(medInterval);
+                    medActive = false;
+                    btn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+                    waves.forEach(w => w.classList.remove('animate-pulse'));
+                    
+                    stopAllAudio();
+                    
+                    playSynthSound(880, 'sawtooth', 1.0, 0.4);
+                    triggerNotification("🏆 Meditación Completada. Has forjado acero en tu mente.", 25);
+                    awardXP(25);
+                    medTimeLeft = medTracks[medTrackIdx].duration;
+                    updateMedTimerUI();
+                    return;
+                }
+                
+                medTimeLeft--;
+                updateMedTimerUI();
+                
+                if (medTimeLeft % 4 === 0) {
+                    playSynthSound(110, 'sine', 0.05, 0.1);
+                }
+            }, 1000);
+        }
+
+        function updateMedTimerUI() {
+            const minutes = Math.floor(medTimeLeft / 60);
+            const seconds = medTimeLeft % 60;
+            document.getElementById('medTimer').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        let breathingInterval = null;
+        let breathingActive = false;
+        let breathCount = 0;
+        let activePattern = 'box';
+        
+        const breathingPatterns = {
+            box: {
+                name: "Respiración de Caja",
+                steps: [
+                    { text: "INHALA", scale: "scale-115", duration: 4, audio: "inhale" },
+                    { text: "SOSTÉN", scale: "scale-115", duration: 4, audio: "hold" },
+                    { text: "EXHALA", scale: "scale-75", duration: 4, audio: "exhale" },
+                    { text: "SOSTÉN", scale: "scale-75", duration: 4, audio: "hold" }
+                ],
+                legend: ["Inhala (4s)", "Sostén (4s)", "Exhala (4s)", "Sostén (4s)"]
+            },
+            fire: {
+                name: "Respiración de Fuego",
+                steps: [
+                    { text: "INHALA FUERTE", scale: "scale-115", duration: 2, audio: "inhale" },
+                    { text: "EXHALA RÁPIDO", scale: "scale-75", duration: 1, audio: "exhale" }
+                ],
+                legend: ["Inhala Fuerte (2s)", "Exhala Rápido (1s)"]
+            },
+            calm: {
+                name: "Foco Interno",
+                steps: [
+                    { text: "INHALA", scale: "scale-115", duration: 4, audio: "inhale" },
+                    { text: "SOSTÉN", scale: "scale-115", duration: 7, audio: "hold" },
+                    { text: "EXHALA", scale: "scale-75", duration: 8, audio: "exhale" }
+                ],
+                legend: ["Inhala (4s)", "Sostén (7s)", "Exhala (8s)"]
+            },
+            resist: {
+                name: "Resistencia Física",
+                steps: [
+                    { text: "INHALA", scale: "scale-115", duration: 5, audio: "inhale" },
+                    { text: "SOSTÉN", scale: "scale-115", duration: 2, audio: "hold" },
+                    { text: "EXHALA", scale: "scale-75", duration: 5, audio: "exhale" },
+                    { text: "SOSTÉN", scale: "scale-75", duration: 2, audio: "hold" }
+                ],
+                legend: ["Inhala (5s)", "Sostén (2s)", "Exhala (5s)", "Sostén (2s)"]
+            }
+        };
+
+        function setBreathingPattern(patternId) {
+            if (breathingActive) toggleBreathingProcess();
+            activePattern = patternId;
+            
+            const ids = ['patternBox', 'patternFire', 'patternCalm', 'patternResist'];
+            ids.forEach(id => {
+                const btn = document.getElementById(id);
+                btn.className = "p-3 bg-black/40 border border-gray-800 rounded-xl text-left transition-all";
+                btn.children[0].className = "block font-orbitron text-[10px] font-bold text-gray-400 uppercase";
+            });
+            
+            const activeBtn = document.getElementById('pattern' + patternId.charAt(0).toUpperCase() + patternId.slice(1));
+            activeBtn.className = "p-3 bg-emerald-950/20 border-2 border-emerald-500 rounded-xl text-left transition-all";
+            activeBtn.children[0].className = "block font-orbitron text-[10px] font-bold text-emerald-400 uppercase";
+            
+            const pattern = breathingPatterns[patternId];
+            const legendContainer = document.getElementById('breathLegendSpecs');
+            legendContainer.innerHTML = pattern.legend.map(l => `<span>${l}</span>`).join('');
+            
+            document.getElementById('breathStageText').innerText = "LISTO";
+            document.getElementById('breathCountdownText').innerText = "0";
+            
+            playSynthSound(440, 'sine', 0.12, 0.15);
+        }
+
+        function toggleBreathingProcess() {
+            const btn = document.getElementById('btnStartBreathing');
+            const ring = document.getElementById('breathRing');
+            const core = document.getElementById('breathCore');
+            const label = document.getElementById('breathStageText');
+            const countdown = document.getElementById('breathCountdownText');
+            const cycleCounter = document.getElementById('breathCycleCounter');
+            
+            if (breathingActive) {
+                clearTimeout(breathingInterval);
+                breathingActive = false;
+                btn.innerText = "Iniciar Ciclo de Combate";
+                btn.classList.remove('border-red-500/50', 'text-red-400');
+                btn.classList.add('border-emerald-500/40', 'text-emerald-400');
+                label.innerText = "LISTO";
+                countdown.innerText = "0";
+                core.style.transform = "scale(0.75)";
+                ring.style.boxShadow = "none";
+                breathCount = 0;
+                cycleCounter.innerText = "Ciclo: 0 / 10";
+                return;
+            }
+            
+            breathingActive = true;
+            btn.innerText = "Detener Respiración";
+            btn.classList.remove('border-emerald-500/40', 'text-emerald-400');
+            btn.classList.add('border-red-500/50', 'text-red-400');
+            
+            let stepIdx = 0;
+            const pattern = breathingPatterns[activePattern];
+            
+            playSynthSound(523.25, 'sine', 0.5, 0.2);
+            
+            function runInteractiveCycle() {
+                if (!breathingActive) return;
+                
+                const step = pattern.steps[stepIdx];
+                label.innerText = step.text;
+                
+                if (step.scale === "scale-115") {
+                    core.style.transform = "scale(1.2)";
+                    ring.style.boxShadow = "0 0 35px 5px rgba(52, 211, 153, 0.4)";
+                } else {
+                    core.style.transform = "scale(0.75)";
+                    ring.style.boxShadow = "0 0 10px 1px rgba(52, 211, 153, 0.1)";
+                }
+                
+                playBreathingSound(step.audio, step.duration);
+                
+                let timeRemaining = step.duration;
+                countdown.innerText = timeRemaining;
+                
+                function tickCountdown() {
+                    if (!breathingActive) return;
+                    timeRemaining--;
+                    if (timeRemaining >= 0) {
+                        countdown.innerText = timeRemaining;
+                        setTimeout(tickCountdown, 1000);
+                    }
+                }
+                tickCountdown();
+                
+                if (stepIdx === 0) {
+                    breathCount++;
+                    cycleCounter.innerText = `Ciclo: ${breathCount} / 10`;
+                    
+                    if (breathCount > 10) {
+                        triggerNotification("🟢 Sesión de Respiración Completa. Enfoque alineado.", 15);
+                        awardXP(15);
+                        toggleBreathingProcess();
+                        return;
+                    }
+                }
+                
+                stepIdx = (stepIdx + 1) % pattern.steps.length;
+                breathingInterval = setTimeout(runInteractiveCycle, step.duration * 1000);
+            }
+            
+            runInteractiveCycle();
+            awardXP(5);
+        }
+
+        function initChallengesState() {
+            const today = new Date().toDateString();
+            const completed = warriorState.challengesCompleted[today] || [];
+            
+            completed.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = true;
+            });
+        }
+
+        function toggleChallenge(id, xpVal) {
+            const checkbox = document.getElementById(id);
+            const today = new Date().toDateString();
+            
+            if (!warriorState.challengesCompleted[today]) {
+                warriorState.challengesCompleted[today] = [];
+            }
+            
+            if (checkbox.checked) {
+                warriorState.challengesCompleted[today].push(id);
+                awardXP(xpVal);
+                triggerNotification(`🎯 Reto Superado.`, xpVal);
+            } else {
+                warriorState.challengesCompleted[today] = warriorState.challengesCompleted[today].filter(item => item !== id);
+                warriorState.xp = Math.max(0, warriorState.xp - xpVal);
+                saveWarriorData();
+            }
+        }
+
+        function saveBattleLog() {
+            const txtInput = document.getElementById('logText');
+            const statusInput = document.getElementById('logStatus');
+            const textValue = txtInput.value.trim();
+            
+            if (!textValue) {
+                triggerNotification("❌ Escribe primero tu lección de batalla.", 0);
+                return;
+            }
+            
+            let logs = [];
+            const savedLogs = localStorage.getItem('warrior_logs');
+            if (savedLogs) {
+                try {
+                    logs = JSON.parse(savedLogs);
+                } catch(e) {}
+            }
+            
+            const newLog = {
+                text: textValue,
+                status: statusInput.value,
+                date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+            
+            logs.unshift(newLog);
+            localStorage.setItem('warrior_logs', JSON.stringify(logs));
+            
+            txtInput.value = "";
+            warriorState.totalLogs = logs.length;
+            
+            renderPastLogs();
+            awardXP(10);
+            triggerNotification("🛡️ Reflexión guardada y sellada en tu Templo.", 10);
+        }
+
+        function renderPastLogs() {
+            const container = document.getElementById('logsHistoryContainer');
+            const savedLogs = localStorage.getItem('warrior_logs');
+            
+            if (!savedLogs) return;
+            
+            let logs = [];
+            try {
+                logs = JSON.parse(savedLogs);
+            } catch(e) {}
+            
+            if (logs.length === 0) return;
+            
+            container.innerHTML = "";
+            logs.forEach(log => {
+                const div = document.createElement('div');
+                div.className = "bg-black/40 border border-gray-800/80 p-3.5 rounded-xl space-y-2 relative";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between text-[9px] font-orbitron">
+                        <span class="text-neonBlue">${log.status}</span>
+                        <span class="text-gray-500">${log.date}</span>
+                    </div>
+                    <p class="text-xs text-gray-300 font-light leading-relaxed italic">"${log.text}"</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        let currentAudioBlobUrl = null;
+        let isAudioPlaying = false;
+        let liveAudioObj = null;
+
+        // Accelerated Custom AI Warrior Audio (Collapsed Single-Step generation)
+        async function generateCustomAIWarriorAudio() {
+            const btn = document.getElementById('btnCanalize');
+            const moodInput = document.getElementById('aiMoodInput');
+            const statusContainer = document.getElementById('aiAudioStatusContainer');
+            const statusStateText = document.getElementById('audioProgressState');
+            const speechTextParagraph = document.getElementById('aiSpeechText');
+            
+            const mood = moodInput.value.trim() || "Me siento cansado";
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Canalizando Cosmos...</span>`;
+            
+            stopAllAudio();
+            statusContainer.classList.remove('hidden');
+            statusStateText.innerText = "Canalizando sabiduría divina en un paso...";
+            speechTextParagraph.innerText = "Invocando deidades del combate...";
+            
+            playSynthSound(440, 'triangle', 0.3, 0.2);
+            setTimeout(() => playSynthSound(554.37, 'triangle', 0.3, 0.2), 150);
+            
+            try {
+                const apiKey = ""; 
+                const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                // Single-step prompt instructing Gemini to form a powerful Spanish phrase and render TTS immediately!
+                const collapsedPrompt = `Act as an ancient martial master of Stoicism and Ultra Instinct. Create a powerful and severe warrior decree in Spanish (maximum 15 words) designed to obliterate this mental weakness: "${mood}". You must return ONLY the decree text. Read it in a very deep, masculine, roaring, slow, and extremely thunderous warrior voice. No emojis.`;
+
+                const response = await fetch(ttsApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: collapsedPrompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Fenrir" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    })
+                });
+                
+                const resJson = await response.json();
+                const part = resJson?.candidates?.[0]?.content?.parts?.[0];
+                const rawAudioBase64 = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                const textPart = resJson?.candidates?.[0]?.content?.parts?.find(p => p.text);
+                const decreeText = textPart ? textPart.text.trim() : `La debilidad es una ilusión. ¡Levántate y conquista tu entrenamiento!`;
+                
+                speechTextParagraph.innerText = decreeText;
+                statusStateText.innerText = "Mantra Divino Sintonizado";
+                
+                if (rawAudioBase64 && mimeType && mimeType.startsWith("audio/")) {
+                    const matchSampleRate = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = matchSampleRate ? parseInt(matchSampleRate[1], 10) : 24000;
+                    
+                    const pcmDataBuffer = base64ToArrayBuffer(rawAudioBase64);
+                    const pcm16IntsArray = new Int16Array(pcmDataBuffer);
+                    const wavBlob = pcmToWav(pcm16IntsArray, sampleRate);
+                    
+                    if (currentAudioBlobUrl) {
+                        URL.revokeObjectURL(currentAudioBlobUrl);
+                    }
+                    
+                    currentAudioBlobUrl = URL.createObjectURL(wavBlob);
+                    
+                    liveAudioObj = new Audio(currentAudioBlobUrl);
+                    liveAudioObj.addEventListener('ended', () => {
+                        isAudioPlaying = false;
+                        document.getElementById('aiAudioBtn').innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+                        statusStateText.innerText = "Listo para reproducir";
+                    });
+                    
+                    document.getElementById('aiAudioBtn').onclick = toggleAIAudio;
+                    
+                    toggleAIAudio();
+                    
+                    awardXP(15);
+                    triggerNotification("⚡ Sabiduría instantánea canalizada en tu mente.", 15);
+                } else {
+                    throw new Error("Formato de audio fallido.");
+                }
+                
+            } catch (err) {
+                console.error("AI Generation Error: ", err);
+                statusStateText.innerText = "Error cósmico.";
+                speechTextParagraph.innerText = "Hubo un problema de conexión al Templo Divino. ¡Tu mente se resiste, reinténtalo!";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-podcast text-sm"></i> <span>Canalizar Voz del Ultra Instinto (RÁPIDO)</span>`;
+            }
+        }
+
+        function toggleAIAudio() {
+            const playBtn = document.getElementById('aiAudioBtn');
+            const stateLabel = document.getElementById('audioProgressState');
+            
+            if (!liveAudioObj) return;
+            
+            if (isAudioPlaying) {
+                liveAudioObj.pause();
+                isAudioPlaying = false;
+                playBtn.innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+                stateLabel.innerText = "En pausa";
+            } else {
+                liveAudioObj.play().catch(e => console.log(e));
+                isAudioPlaying = true;
+                playBtn.innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
+                stateLabel.innerText = "Transmitiendo Mantra Divino...";
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16Array, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16Array.length * 2);
+            const view = new DataView(buffer);
+            
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16Array.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16Array.length * 2, true);
+            
+            let offset = 44;
+            for (let i = 0; i < pcm16Array.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16Array[i], true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- PWA UI Overlays                                               -->
+    <!-- ============================================================ -->
+
+    <!-- Banner: Instalar App -->
+    <div id="pwaInstallBanner" class="hidden fixed bottom-0 left-0 right-0 z-[100] flex justify-center p-3">
+        <div class="w-full max-w-md bg-[#0e1017] border border-[#00f0ff]/40 rounded-2xl p-3 flex items-center space-x-3 shadow-[0_-4px_30px_rgba(0,240,255,0.15)]">
+            <div class="w-10 h-10 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-download text-[#00f0ff] text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-gray-200 font-['Orbitron',sans-serif] truncate">Instalar Ultra Instinto</p>
+                <p class="text-[10px] text-gray-500 leading-tight">Acceso instantáneo sin navegador</p>
+            </div>
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <button onclick="triggerPWAInstall()" class="px-3 py-1.5 bg-[#00f0ff]/20 hover:bg-[#00f0ff]/40 border border-[#00f0ff]/50 text-[#00f0ff] text-[10px] font-['Orbitron',sans-serif] font-bold rounded-xl uppercase tracking-wider transition-all">
+                    Instalar
+                </button>
+                <button onclick="hidePWABanner()" class="w-7 h-7 rounded-full bg-gray-900 text-gray-500 hover:text-gray-300 flex items-center justify-center text-xs transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner: Actualización disponible -->
+    <div id="pwaUpdateBanner" class="hidden fixed top-0 left-0 right-0 z-[100] flex justify-center p-3">
+        <div class="w-full max-w-md bg-[#0e1017] border border-[#ffd700]/40 rounded-2xl p-3 flex items-center space-x-3 shadow-[0_4px_30px_rgba(255,215,0,0.10)]">
+            <i class="fa-solid fa-arrows-rotate text-[#ffd700] animate-spin text-sm flex-shrink-0"></i>
+            <p class="text-xs text-gray-200 flex-1">Nueva versión disponible.</p>
+            <button onclick="applyPWAUpdate()" class="px-3 py-1.5 bg-[#ffd700]/20 border border-[#ffd700]/50 text-[#ffd700] text-[10px] font-['Orbitron',sans-serif] font-bold rounded-xl uppercase tracking-wider transition-all">
+                Actualizar
+            </button>
+        </div>
+    </div>
+
+    <!-- Indicador Offline -->
+    <div id="pwaOfflineIndicator" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] bg-gray-900 border border-gray-700 px-4 py-2 rounded-full flex items-center space-x-2 shadow-lg">
+        <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+        <span class="text-[10px] font-['Orbitron',sans-serif] text-gray-400 uppercase tracking-widest">Sin Conexión</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Service Worker + Install Prompt                         -->
+    <!-- ============================================================ -->
+    <script>
+        // ── Service Worker Registration ──────────────────────────────
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => {
+                        console.log('[PWA] Service Worker registrado:', reg.scope);
+                        
+                        // Detectar actualización disponible
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    showUpdateBanner();
+                                }
+                            });
+                        });
+                    })
+                    .catch(err => console.error('[PWA] Error al registrar SW:', err));
+            });
+        }
+
+        // ── Banner de instalación ────────────────────────────────────
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            // Mostrar botón de instalación después de un breve delay
+            setTimeout(showInstallBanner, 3000);
+        });
+
+        function showInstallBanner() {
+            const banner = document.getElementById('pwaInstallBanner');
+            if (banner) banner.classList.remove('hidden');
+        }
+
+        function hidePWABanner() {
+            const banner = document.getElementById('pwaInstallBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        async function triggerPWAInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            console.log('[PWA] Resultado de instalación:', outcome);
+            deferredInstallPrompt = null;
+            hidePWABanner();
+        }
+
+        // Ocultar banner si ya está instalada como PWA
+        window.addEventListener('appinstalled', () => {
+            hidePWABanner();
+            deferredInstallPrompt = null;
+            console.log('[PWA] App instalada exitosamente.');
+        });
+
+        // ── Banner de actualización disponible ───────────────────────
+        function showUpdateBanner() {
+            const banner = document.getElementById('pwaUpdateBanner');
+            if (banner) banner.classList.remove('hidden');
+        }
+
+        function applyPWAUpdate() {
+            window.location.reload();
+        }
+
+        // ── Estado de conexión (online/offline) ──────────────────────
+        function updateConnectionStatus() {
+            const indicator = document.getElementById('pwaOfflineIndicator');
+            if (!indicator) return;
+            if (navigator.onLine) {
+                indicator.classList.add('hidden');
+            } else {
+                indicator.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+        window.addEventListener('load', updateConnectionStatus);
+    </script>
+
+</body>
+</html>
